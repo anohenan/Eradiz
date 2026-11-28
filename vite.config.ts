@@ -27,15 +27,15 @@ export default defineConfig(() => {
           name: 'Eradiz',
           short_name: 'Eradiz',
           description:
-            'Effacez le fond, boostez vos ventes — Studio produit IA pour e-commerçants et vendeurs sociaux.',
+            'Actualités internet, analyses éditoriales IA, graphiques techniques et stratégies de trading sur l’Or, le Forex et les Cryptomonnaies.',
           start_url: '/',
           scope: '/',
           display: 'standalone',
           orientation: 'portrait',
-          theme_color: '#4F46E5',
-          background_color: '#FFFFFF',
+          theme_color: '#05070B',
+          background_color: '#05070B',
           lang: 'fr',
-          categories: ['business', 'productivity', 'shopping', 'photo'],
+          categories: ['finance', 'news', 'business'],
           icons: [
             {
               src: '/pwa-192x192.png',

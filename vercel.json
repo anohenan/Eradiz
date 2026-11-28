@@ -4,7 +4,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/analyze-product.ts": {
+    "api/markets/news.ts": {
+      "maxDuration": 30
+    },
+    "api/markets/article.ts": {
       "maxDuration": 30
     }
   },

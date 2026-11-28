@@ -52,33 +52,59 @@ const appletConfigModules = import.meta.glob<{
   default?: Partial<FirebaseConfigShape>;
 }>("/firebase-applet-config.json", { eager: true });
 
+function cleanConfigValue(raw?: string): string {
+  if (!raw) return "";
+  let value = raw.trim();
+  // Nettoie les guillemets, virgules ou points-virgules collés par erreur depuis un fichier JSON
+  let prev = "";
+  while (value !== prev) {
+    prev = value;
+    value = value
+      .trim()
+      .replace(/[,;]+$/g, "")
+      .trim()
+      .replace(/^["'`]+|["'`]+$/g, "")
+      .trim();
+  }
+  return value;
+}
+
 function resolveFirebaseConfig(): FirebaseConfigShape | null {
-  const envApiKey = (import.meta.env.VITE_FIREBASE_API_KEY || "").trim();
-  const envAuthDomain = (import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "").trim();
-  const envProjectId = (import.meta.env.VITE_FIREBASE_PROJECT_ID || "").trim();
-  const envStorageBucket = (
-    import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || ""
-  ).trim();
-  const envSenderId = (
-    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || ""
-  ).trim();
-  const envAppId = (import.meta.env.VITE_FIREBASE_APP_ID || "").trim();
-  const envDatabaseId = (
-    import.meta.env.VITE_FIREBASE_DATABASE_ID || ""
-  ).trim();
+  const envApiKey = cleanConfigValue(import.meta.env.VITE_FIREBASE_API_KEY);
+  const envAuthDomain = cleanConfigValue(
+    import.meta.env.VITE_FIREBASE_AUTH_DOMAIN
+  );
+  const envProjectId = cleanConfigValue(
+    import.meta.env.VITE_FIREBASE_PROJECT_ID
+  );
+  const envStorageBucket = cleanConfigValue(
+    import.meta.env.VITE_FIREBASE_STORAGE_BUCKET
+  );
+  const envSenderId = cleanConfigValue(
+    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID
+  );
+  const envAppId = cleanConfigValue(import.meta.env.VITE_FIREBASE_APP_ID);
+  const envDatabaseId = cleanConfigValue(
+    import.meta.env.VITE_FIREBASE_DATABASE_ID
+  );
 
   const appletModule = Object.values(appletConfigModules)[0]?.default;
 
-  const apiKey = envApiKey || (appletModule?.apiKey || "").trim();
-  const authDomain = envAuthDomain || (appletModule?.authDomain || "").trim();
-  const projectId = envProjectId || (appletModule?.projectId || "").trim();
+  const appletApiKey = cleanConfigValue(appletModule?.apiKey);
+  const apiKey =
+    envApiKey && !envApiKey.startsWith("votre_")
+      ? envApiKey
+      : appletApiKey;
+  const authDomain =
+    envAuthDomain || cleanConfigValue(appletModule?.authDomain);
+  const projectId = envProjectId || cleanConfigValue(appletModule?.projectId);
   const storageBucket =
-    envStorageBucket || (appletModule?.storageBucket || "").trim();
+    envStorageBucket || cleanConfigValue(appletModule?.storageBucket);
   const messagingSenderId =
-    envSenderId || (appletModule?.messagingSenderId || "").trim();
-  const appId = envAppId || (appletModule?.appId || "").trim();
+    envSenderId || cleanConfigValue(appletModule?.messagingSenderId);
+  const appId = envAppId || cleanConfigValue(appletModule?.appId);
   const firestoreDatabaseId =
-    envDatabaseId || (appletModule?.firestoreDatabaseId || "").trim();
+    envDatabaseId || cleanConfigValue(appletModule?.firestoreDatabaseId);
 
   if (
     !apiKey ||
@@ -227,11 +253,14 @@ export function translateFirebaseAuthError(error: unknown): string {
         : "Ce domaine n'est pas encore autorisé dans votre console Firebase.";
     case "auth/operation-not-allowed":
     case "auth/admin-restricted-operation":
-      return "Ce mode de connexion n'est pas activé dans votre console Firebase. Utilisez la connexion Google.";
+      return "La connexion par e-mail/mot de passe n'est pas encore activée dans votre console Firebase (Authentication > Sign-in method > E-mail/Mot de passe). Vous pouvez l'activer en 10 secondes ou utiliser Continuer avec Google.";
     case "auth/network-request-failed":
       return "Erreur réseau. Vérifiez votre connexion internet et réessayez.";
     case "auth/internal-error":
       return "Impossible d'ouvrir la connexion Google. Vérifiez que les fenêtres contextuelles et cookies tiers ne sont pas bloqués.";
+    case "auth/invalid-api-key":
+    case "auth/api-key-not-valid.-please-pass-a-valid-api-key.":
+      return "La clé API Firebase est invalide. Vérifiez vos variables VITE_FIREBASE_* (sans guillemets ni virgules) et rechargez la page.";
     default:
       if (code) {
         return `Impossible de finaliser l'authentification (${code}). Réessayez.`;
