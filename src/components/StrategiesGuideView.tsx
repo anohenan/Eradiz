@@ -2,7 +2,6 @@ import { useState } from "react";
 import { ArrowRight, ShieldAlert } from "lucide-react";
 import { STRATEGY_PLAYBOOKS } from "../data/marketsCatalog";
 import type { StrategyLevel } from "../types/market";
-import { AdSenseSlot } from "./AdSenseSlot";
 import { MarketLogoBanner } from "./MarketLogo";
 
 interface StrategiesGuideViewProps {
@@ -154,9 +153,6 @@ export function StrategiesGuideView({
           );
         })}
       </div>
-
-      {/* Single Clean End-of-Guide Ad Placement */}
-      <AdSenseSlot placement="strategies-bottom" className="mt-12" />
     </div>
   );
 }

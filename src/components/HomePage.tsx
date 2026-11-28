@@ -17,7 +17,6 @@ import type {
   WatchlistItemRecord,
 } from "../types/market";
 import { useLanguage } from "../contexts/LanguageContext";
-import { AdSenseSlot } from "./AdSenseSlot";
 import { LanguageSelector } from "./LanguageSelector";
 import { MarketLogo, MarketLogoBanner } from "./MarketLogo";
 import { MarketSearchBar } from "./MarketSearchBar";
@@ -341,11 +340,6 @@ export function HomePage({
         )}
       </section>
 
-      {/* Strategic Mid-Page Ad Placement (between Markets Grid & Methodology) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AdSenseSlot placement="home-mid" className="mb-10" />
-      </div>
-
       {/* 3. ASYMMETRIC EDITORIAL METHODOLOGY BAND */}
       <section className="border-t border-white/10 bg-[#080C14]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
@@ -467,9 +461,6 @@ export function HomePage({
               </div>
             </div>
           </div>
-
-          {/* Balanced Bottom-of-Home Ad Placement */}
-          <AdSenseSlot placement="home-bottom" className="mt-12" />
         </div>
       </section>
     </div>

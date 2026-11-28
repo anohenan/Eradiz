@@ -23,7 +23,6 @@ import type {
   SavedArticleRecord,
   StrategyLevel,
 } from "../types/market";
-import { AdSenseSlot } from "./AdSenseSlot";
 import { getMarketAccentColor, MarketLogo } from "./MarketLogo";
 import { MarketScenarioChart } from "./MarketScenarioChart";
 import { StrategyVisualDiagram } from "./StrategyVisualDiagram";
@@ -455,13 +454,6 @@ export function ArticleDossierView({
           ))}
         </div>
 
-        {/* High-Viewability In-Article Ad Placement (between Editorial Analysis & Chart) */}
-        <AdSenseSlot
-          placement="article-mid"
-          variant="in-article"
-          className="mt-10"
-        />
-
         {/* Interactive Technical Chart: Live TradingView + Eradiz Scenario Levels */}
         <div className="mt-14 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -719,9 +711,6 @@ export function ArticleDossierView({
             ))}
           </ul>
         </section>
-
-        {/* Balanced Bottom-of-Dossier Ad Placement */}
-        <AdSenseSlot placement="article-bottom" className="mt-8" />
 
         {/* Sources, Disclaimer & Bottom Exit Controls */}
         <footer className="mt-10 pt-6 border-t border-white/10 space-y-6">
