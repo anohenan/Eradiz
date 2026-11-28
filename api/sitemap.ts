@@ -34,16 +34,31 @@ function resolveBaseUrl(req: VercelRequest): string {
 export default function handler(req: VercelRequest, res: VercelResponse): void {
   const baseUrl = resolveBaseUrl(req);
   const today = new Date().toISOString().split("T")[0];
+  const routes = [
+    { path: "/", changefreq: "daily", priority: "1.0" },
+    { path: "/marches", changefreq: "hourly", priority: "0.9" },
+    { path: "/strategies", changefreq: "weekly", priority: "0.8" },
+    { path: "/a-propos", changefreq: "monthly", priority: "0.6" },
+    { path: "/confidentialite", changefreq: "monthly", priority: "0.5" },
+    { path: "/mentions-legales", changefreq: "monthly", priority: "0.5" },
+  ];
+
+  const urlsXml = routes
+    .map(
+      (r) => `  <url>
+    <loc>${baseUrl}${r.path}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${r.changefreq}</changefreq>
+    <priority>${r.priority}</priority>
+  </url>`
+    )
+    .join("\n");
+
   res.setHeader("Content-Type", "application/xml; charset=utf-8");
   res.status(200).send(
     `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${baseUrl}/</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+${urlsXml}
 </urlset>`
   );
 }

@@ -17,6 +17,7 @@ import type {
   WatchlistItemRecord,
 } from "../types/market";
 import { useLanguage } from "../contexts/LanguageContext";
+import { AdSenseUnit } from "./AdSenseUnit";
 import { LanguageSelector } from "./LanguageSelector";
 import { MarketLogo, MarketLogoBanner } from "./MarketLogo";
 import { MarketSearchBar } from "./MarketSearchBar";
@@ -340,6 +341,11 @@ export function HomePage({
         )}
       </section>
 
+      {/* Strategic Mid-Page AdSense Placement */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AdSenseUnit placement="home-mid" className="mb-10" />
+      </div>
+
       {/* 3. ASYMMETRIC EDITORIAL METHODOLOGY BAND */}
       <section className="border-t border-white/10 bg-[#080C14]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
@@ -460,6 +466,73 @@ export function HomePage({
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Balanced Section Break AdSense Placement */}
+          <AdSenseUnit placement="home-guide" className="mt-12" />
+        </div>
+      </section>
+
+      {/* 4. ORIGINAL EDITORIAL FINANCIAL GUIDE (Rich Publisher Content for Readers & Search/AdSense) */}
+      <section className="border-t border-white/10 bg-[#05070B]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+          <div className="max-w-3xl mb-10">
+            <p className="text-xs font-medium text-[#60A5FA] mb-2">
+              Repères fondamentaux &amp; éducation financière
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Comprendre les moteurs des marchés financiers avant d'intervenir
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+              Une analyse fiable combine toujours le contexte macroéconomique du
+              jour, la structure technique des prix et une gestion rigoureuse de
+              la taille de position. Voici les piliers suivis quotidiennement
+              par la rédaction Eradiz.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article className="bg-[#0B101A] border border-white/10 rounded-xl p-6 space-y-3">
+              <h3 className="font-display text-lg font-bold text-white">
+                Or (XAU/USD) &amp; taux réels américains
+              </h3>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                L'once d'or réagit directement aux rendements réels des bons du
+                Trésor américain à 10 ans, à la trajectoire du Dollar Index
+                (DXY) et aux achats des banques centrales. Avant chaque
+                publication d'inflation (CPI) ou décision de la Fed, il est
+                essentiel d'identifier les supports et résistances hebdomadaires
+                plutôt que de poursuivre une bougie volatile.
+              </p>
+            </article>
+
+            <article className="bg-[#0B101A] border border-white/10 rounded-xl p-6 space-y-3">
+              <h3 className="font-display text-lg font-bold text-white">
+                Forex (EUR/USD, GBP/USD, USD/JPY) &amp; banques centrales
+              </h3>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Sur le marché des changes, le différentiel de taux d'intérêt
+                entre la Réserve fédérale (Fed), la Banque centrale européenne
+                (BCE) et la Banque du Japon (BoJ) dicte les tendances de fond.
+                Les chevauchements entre les sessions de Londres et de New York
+                concentrent la liquidité la plus propre pour les setups intraday
+                et swing.
+              </p>
+            </article>
+
+            <article className="bg-[#0B101A] border border-white/10 rounded-xl p-6 space-y-3">
+              <h3 className="font-display text-lg font-bold text-white">
+                Cryptomonnaies, Indices &amp; gestion du risque
+              </h3>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Le Bitcoin (BTC), l'Ethereum (ETH) et le Nasdaq 100 partagent
+                une forte sensibilité à la liquidité mondiale et à l'appétit
+                pour le risque. Quelle que soit la classe d'actifs, limiter le
+                risque entre 0,5 % et 1 % du capital par position et définir un
+                seuil d'invalidation précis reste la base d'une discipline
+                durable.
+              </p>
+            </article>
           </div>
         </div>
       </section>

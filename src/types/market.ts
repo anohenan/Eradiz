@@ -14,7 +14,10 @@ export type AppView =
   | "market"
   | "article"
   | "strategies"
-  | "bookmarks";
+  | "bookmarks"
+  | "about"
+  | "privacy"
+  | "legal";
 
 export interface GroundedSource {
   title: string;

@@ -57,11 +57,46 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-white/8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-500">
-          <p className="max-w-2xl leading-relaxed">{t.footer.disclaimer}</p>
-          <p className="whitespace-nowrap shrink-0">
-            © {new Date().getFullYear()} Eradiz
-          </p>
+        <div className="mt-8 pt-6 border-t border-white/8 flex flex-col gap-4 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-slate-400">
+            <a
+              href="/a-propos"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("about");
+              }}
+              className="hover:text-white transition-colors"
+            >
+              À propos
+            </a>
+            <a
+              href="/confidentialite"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("privacy");
+              }}
+              className="hover:text-white transition-colors"
+            >
+              Confidentialité &amp; Cookies
+            </a>
+            <a
+              href="/mentions-legales"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("legal");
+              }}
+              className="hover:text-white transition-colors"
+            >
+              Mentions légales &amp; Contact
+            </a>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="max-w-2xl leading-relaxed">{t.footer.disclaimer}</p>
+            <p className="whitespace-nowrap shrink-0">
+              © {new Date().getFullYear()} Eradiz
+            </p>
+          </div>
         </div>
       </div>
     </footer>

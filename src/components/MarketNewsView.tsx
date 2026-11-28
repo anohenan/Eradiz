@@ -19,6 +19,7 @@ import type {
   WatchlistItemRecord,
 } from "../types/market";
 import { useLanguage } from "../contexts/LanguageContext";
+import { AdSenseUnit } from "./AdSenseUnit";
 import { MarketLogo, MarketLogoBanner } from "./MarketLogo";
 import { MarketSearchBar } from "./MarketSearchBar";
 import { TradingViewChartWidget } from "./TradingViewChartWidget";
@@ -444,6 +445,9 @@ export function MarketNewsView({
             category={newsData.market.category}
           />
 
+          {/* Strategic AdSense Placement between Chart & News Grid */}
+          <AdSenseUnit placement="market-mid" />
+
           {/* Clickable News Articles Grid */}
           <section>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
@@ -533,6 +537,9 @@ export function MarketNewsView({
               })}
             </div>
           </section>
+
+          {/* Balanced End-of-Feed AdSense Placement */}
+          <AdSenseUnit placement="market-bottom" />
 
           {/* Verified Grounding Sources */}
           {newsData.sources.length > 0 && (

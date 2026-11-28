@@ -1,16 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { ArticleDossierView } from "./components/ArticleDossierView";
-import { AuthLandingPage } from "./components/AuthLandingPage";
 import { AuthModal } from "./components/AuthModal";
 import { BookmarksView } from "./components/BookmarksView";
-import { EradizLogo } from "./components/EradizLogo";
 import { Footer } from "./components/Footer";
 import { HomePage } from "./components/HomePage";
+import { LegalPagesView } from "./components/LegalPagesView";
 import { MarketNewsView } from "./components/MarketNewsView";
 import { Navbar } from "./components/Navbar";
 import { StrategiesGuideView } from "./components/StrategiesGuideView";
-import { useLanguage } from "./contexts/LanguageContext";
 import { auth, isFirebaseConfigured } from "./services/firebase";
 import {
   generateArticleDossierApi,
@@ -62,6 +60,12 @@ function getPathForView(view: AppView, dossierSlug?: string): string {
       return "/strategies";
     case "bookmarks":
       return "/favoris";
+    case "about":
+      return "/a-propos";
+    case "privacy":
+      return "/confidentialite";
+    case "legal":
+      return "/mentions-legales";
     case "article":
       return `/dossier/${encodeURIComponent(dossierSlug || "analyse")}`;
     default:
@@ -81,6 +85,9 @@ function parseRouteFromPathname(pathname: string): {
   if (clean === "/marches") return { view: "market", dossierSlug: null };
   if (clean === "/strategies") return { view: "strategies", dossierSlug: null };
   if (clean === "/favoris") return { view: "bookmarks", dossierSlug: null };
+  if (clean === "/a-propos") return { view: "about", dossierSlug: null };
+  if (clean === "/confidentialite") return { view: "privacy", dossierSlug: null };
+  if (clean === "/mentions-legales") return { view: "legal", dossierSlug: null };
   return { view: "home", dossierSlug: null };
 }
 
@@ -106,7 +113,6 @@ function loadDossierFromSession(slug: string): EditorialDossier | null {
 }
 
 export function App() {
-  const { t } = useLanguage();
   const initialRoute = parseRouteFromPathname(window.location.pathname);
 
   const [view, setView] = useState<AppView>(initialRoute.view);
@@ -114,9 +120,6 @@ export function App() {
     initialRoute.dossierSlug
   );
   const [user, setUser] = useState<User | null>(null);
-  const [authReady, setAuthReady] = useState<boolean>(
-    !isFirebaseConfigured || !auth
-  );
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authContextMsg, setAuthContextMsg] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -246,7 +249,6 @@ export function App() {
     const unsubAuth = onAuthStateChanged(auth, async (nextUser) => {
       cleanupSubs();
       setUser(nextUser);
-      setAuthReady(true);
 
       if (!nextUser) {
         setWatchlist([]);
@@ -568,21 +570,6 @@ export function App() {
 
   const isDedicatedDossierPage = view === "article";
 
-  if (!authReady) {
-    return (
-      <div className="min-h-screen bg-[#05070B] text-white flex flex-col items-center justify-center gap-4 px-4">
-        <EradizLogo />
-        <p className="text-xs text-slate-400">
-          {t.auth.sessionChecking}
-        </p>
-      </div>
-    );
-  }
-
-  if (isFirebaseConfigured && !user) {
-    return <AuthLandingPage />;
-  }
-
   return (
     <div className="min-h-screen flex flex-col bg-[#05070B] text-white">
       {!isDedicatedDossierPage && (
@@ -681,6 +668,10 @@ export function App() {
             }
             onRefreshAuthUser={handleRefreshAuthUser}
           />
+        )}
+
+        {(view === "about" || view === "privacy" || view === "legal") && (
+          <LegalPagesView page={view} onNavigate={handleNavigate} />
         )}
       </main>
 
