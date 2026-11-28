@@ -13,6 +13,15 @@ interface MarketSearchBarProps {
   isLoading?: boolean;
 }
 
+function formatDisplayQuery(raw: string): string {
+  const clean = raw.trim();
+  if (!clean) return "";
+  const match = SEARCH_SUGGESTIONS.find(
+    (s) => s.query.toLowerCase() === clean.toLowerCase()
+  );
+  return match ? `${match.name} (${match.symbol})` : clean;
+}
+
 export function MarketSearchBar({
   initialQuery = "",
   onSearch,
@@ -24,12 +33,12 @@ export function MarketSearchBar({
   const resolvedPlaceholder =
     placeholder ??
     (size === "hero" ? t.search.heroPlaceholder : t.search.compactPlaceholder);
-  const [value, setValue] = useState(initialQuery);
+  const [value, setValue] = useState(() => formatDisplayQuery(initialQuery));
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    setValue(initialQuery);
+    setValue(formatDisplayQuery(initialQuery));
   }, [initialQuery]);
 
   useEffect(() => {
@@ -64,7 +73,8 @@ export function MarketSearchBar({
     const exact = SEARCH_SUGGESTIONS.find(
       (s) =>
         s.symbol.toLowerCase() === cleaned.toLowerCase() ||
-        s.name.toLowerCase() === cleaned.toLowerCase()
+        s.name.toLowerCase() === cleaned.toLowerCase() ||
+        `${s.name} (${s.symbol})`.toLowerCase() === cleaned.toLowerCase()
     );
     onSearch(exact ? exact.query : cleaned, exact?.category);
   };
@@ -101,7 +111,7 @@ export function MarketSearchBar({
             }}
             placeholder={resolvedPlaceholder}
             aria-label="Nom ou symbole du marché financier"
-            className={`w-full bg-transparent text-white placeholder:text-slate-500 focus:outline-none ${
+            className={`min-w-0 flex-1 bg-transparent text-white placeholder:text-slate-500 focus:outline-none ${
               isHero ? "text-sm sm:text-base py-2.5" : "text-sm py-2"
             }`}
           />

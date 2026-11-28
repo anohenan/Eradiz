@@ -279,7 +279,7 @@ export function TradingViewChartWidget({
           </div>
 
           {/* Primary Mode Switcher + True Full-Screen Toggle */}
-          <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
             <div
               role="tablist"
               aria-label="Mode d'analyse TradingView"

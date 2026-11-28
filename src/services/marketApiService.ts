@@ -6,47 +6,88 @@ import type {
   MarketOverview,
 } from "../types/market";
 
+function isTransientNetworkError(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  const msg = error.message.toLowerCase();
+  return (
+    error.name === "TypeError" ||
+    msg.includes("failed to fetch") ||
+    msg.includes("load failed") ||
+    msg.includes("networkerror") ||
+    msg.includes("network request failed")
+  );
+}
+
 async function postJson<T>(
   endpoint: string,
   payload: Record<string, unknown>,
-  timeoutMs = 30000
+  timeoutMs = 30000,
+  retries = 1
 ): Promise<T> {
-  const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  let attempt = 0;
 
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-      signal: controller.signal,
-    });
+  while (true) {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), timeoutMs);
 
-    const data = (await response.json().catch(() => ({}))) as Record<
-      string,
-      unknown
-    >;
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        cache: "no-store",
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
 
-    if (!response.ok) {
-      const msg =
-        typeof data.error === "string" && data.error.trim()
-          ? data.error.trim()
-          : `Erreur serveur (${response.status}). Veuillez réessayer.`;
-      throw new Error(msg);
+      const data = (await response.json().catch(() => ({}))) as Record<
+        string,
+        unknown
+      >;
+
+      if (!response.ok) {
+        if (
+          attempt < retries &&
+          (response.status === 502 ||
+            response.status === 503 ||
+            response.status === 504)
+        ) {
+          attempt++;
+          await new Promise((r) => window.setTimeout(r, 700));
+          continue;
+        }
+        const msg =
+          typeof data.error === "string" && data.error.trim()
+            ? data.error.trim()
+            : `Le serveur a répondu avec une erreur temporaire (${response.status}). Cliquez sur Réessayer.`;
+        throw new Error(msg);
+      }
+
+      return data as unknown as T;
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") {
+        throw new Error(
+          "La requête a pris trop de temps sur votre connexion. Cliquez sur Réessayer."
+        );
+      }
+
+      if (isTransientNetworkError(error)) {
+        if (attempt < retries) {
+          attempt++;
+          await new Promise((r) => window.setTimeout(r, 700));
+          continue;
+        }
+        throw new Error(
+          "Connexion au serveur momentanément interrompue. Vérifiez votre réseau puis cliquez sur Réessayer."
+        );
+      }
+
+      throw error;
+    } finally {
+      window.clearTimeout(timer);
     }
-
-    return data as unknown as T;
-  } catch (error) {
-    if (error instanceof DOMException && error.name === "AbortError") {
-      throw new Error(
-        "La requête a pris trop de temps sur votre connexion. Cliquez sur Réessayer."
-      );
-    }
-    throw error;
-  } finally {
-    window.clearTimeout(timer);
   }
 }
 

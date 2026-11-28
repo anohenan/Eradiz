@@ -3,6 +3,7 @@ import type { User } from "firebase/auth";
 import { LogOut, Menu, User as UserIcon, X } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import { EradizLogo } from "./EradizLogo";
+import { LanguageSelector } from "./LanguageSelector";
 import type { AppView } from "../types/market";
 
 interface NavbarProps {
@@ -104,8 +105,8 @@ export function Navbar({
                 type="button"
                 onClick={onSignOut}
                 className="p-2 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors shrink-0"
-                title="Se déconnecter"
-                aria-label="Se déconnecter"
+                title={t.nav.signOut}
+                aria-label={t.nav.signOut}
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -170,6 +171,13 @@ export function Navbar({
               </button>
             );
           })}
+
+          <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between gap-3 px-2">
+            <span className="text-xs font-medium text-slate-400">
+              {t.languageLabel}
+            </span>
+            <LanguageSelector align="right" direction="down" compact />
+          </div>
 
           {user && (
             <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between gap-3 px-2">

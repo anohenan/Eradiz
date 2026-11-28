@@ -208,7 +208,7 @@ export function HomePage({
           <div
             role="tablist"
             aria-label="Filtrer par classe d'actifs"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#0B101A] border border-white/10 rounded-lg self-start md:self-auto"
+            className="flex items-center gap-1 p-1 bg-[#0B101A] border border-white/10 rounded-lg max-w-full overflow-x-auto self-start md:self-auto"
           >
             {filterTabs.map((tab) => (
               <button
@@ -443,7 +443,7 @@ export function HomePage({
               </div>
 
               <div className="sm:col-span-2 rounded-xl border border-white/10 bg-[#0B101A] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <MarketLogo symbol="NAS100" name="Nasdaq 100" size="md" />
                   <MarketLogo symbol="CAC40" name="CAC 40" size="md" />
                   <MarketLogo symbol="NVDA" name="Nvidia" size="md" />

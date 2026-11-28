@@ -102,7 +102,29 @@ export function LanguageSelector({
 }: LanguageSelectorProps) {
   const { language, languageOption, setLanguage, t } = useLanguage();
   const [open, setOpen] = useState(false);
+  const [resolvedAlign, setResolvedAlign] = useState<"left" | "right">(align);
   const rootRef = useRef<HTMLDivElement | null>(null);
+
+  const handleToggle = () => {
+    setOpen((prev) => {
+      const next = !prev;
+      if (next && rootRef.current) {
+        const rect = rootRef.current.getBoundingClientRect();
+        const menuWidth = 200;
+        if (align === "right" && rect.right < menuWidth + 12) {
+          setResolvedAlign("left");
+        } else if (
+          align === "left" &&
+          window.innerWidth - rect.left < menuWidth + 12
+        ) {
+          setResolvedAlign("right");
+        } else {
+          setResolvedAlign(align);
+        }
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -130,7 +152,7 @@ export function LanguageSelector({
     <div ref={rootRef} className="relative inline-block">
       <button
         type="button"
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={handleToggle}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`${t.languageLabel}: ${languageOption.nativeName}`}
@@ -158,8 +180,8 @@ export function LanguageSelector({
         <div
           role="listbox"
           aria-label={t.languageLabel}
-          className={`absolute z-50 w-48 bg-[#0B101A] border border-white/15 rounded-xl shadow-2xl py-1.5 overflow-hidden ${
-            align === "right" ? "right-0" : "left-0"
+          className={`absolute z-50 w-48 max-w-[calc(100vw-2rem)] bg-[#0B101A] border border-white/15 rounded-xl shadow-2xl py-1.5 overflow-hidden ${
+            resolvedAlign === "right" ? "right-0" : "left-0"
           } ${direction === "up" ? "bottom-full mb-2" : "top-full mt-2"}`}
         >
           <div className="px-3 py-1.5 text-[11px] font-medium text-slate-500 border-b border-white/8">

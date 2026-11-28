@@ -16,10 +16,10 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <EradizLogo />
 
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
             <nav
               aria-label="Liens de pied de page"
-              className="flex flex-wrap items-center gap-6 text-xs text-slate-400"
+              className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs text-slate-400"
             >
               <button
                 type="button"
@@ -51,7 +51,9 @@ export function Footer({ onNavigate }: FooterProps) {
               </button>
             </nav>
 
-            <LanguageSelector align="right" direction="up" />
+            <div className="self-start sm:self-auto">
+              <LanguageSelector align="right" direction="up" />
+            </div>
           </div>
         </div>
 

@@ -874,33 +874,26 @@ async function generateGroundedJson(
 
   const enrichedPrompt = `${prompt}${liveContextBlock}`;
 
-  // When multi-engine live news are already fetched (<500ms), running gemini-3.1-flash-lite first
-  // avoids googleSearch 429 delays and delivers sub-3s fresh multi-engine responses!
+  // Fast bounded attempts so mobile & Vercel Serverless Functions never time out (<= 20s total)
   const attempts: Array<{
     model: string;
     thinkingLevel: ThinkingLevel;
     useGoogleSearch: boolean;
     timeoutMs: number;
   }> =
-    preferFastMultiEngine && liveHeadlines.length >= 3
+    preferFastMultiEngine && liveHeadlines.length >= 2
       ? [
           {
             model: "gemini-3.1-flash-lite",
             thinkingLevel: ThinkingLevel.MINIMAL,
             useGoogleSearch: false,
-            timeoutMs: 14000,
+            timeoutMs: 8500,
           },
           {
             model: "gemini-4-hydrogen",
             thinkingLevel: ThinkingLevel.LOW,
             useGoogleSearch: false,
-            timeoutMs: 18000,
-          },
-          {
-            model: "gemini-4-hydrogen",
-            thinkingLevel: ThinkingLevel.LOW,
-            useGoogleSearch: true,
-            timeoutMs: 20000,
+            timeoutMs: 10500,
           },
         ]
       : [
@@ -908,19 +901,13 @@ async function generateGroundedJson(
             model: "gemini-4-hydrogen",
             thinkingLevel: ThinkingLevel.LOW,
             useGoogleSearch: true,
-            timeoutMs: 18000,
+            timeoutMs: 11000,
           },
           {
             model: "gemini-3.1-flash-lite",
             thinkingLevel: ThinkingLevel.MINIMAL,
             useGoogleSearch: false,
-            timeoutMs: 15000,
-          },
-          {
-            model: "gemini-4-hydrogen",
-            thinkingLevel: ThinkingLevel.LOW,
-            useGoogleSearch: false,
-            timeoutMs: 20000,
+            timeoutMs: 9000,
           },
         ];
 
@@ -1081,30 +1068,103 @@ Retourne STRICTEMENT ce JSON valide :
 
 Sélectionne les 6 actualités les plus fraîches et les plus pertinentes pour "${query}", classées de la plus récente à la plus ancienne.`;
 
-  const { parsed, sources } = await generateGroundedJson(
-    prompt,
-    systemInstruction,
-    headlines,
-    true
-  );
+  let parsed: Record<string, unknown> = {};
+  let sources: GroundedSource[] = [];
+  let usedLiveFallback = false;
+
+  try {
+    const aiOutput = await generateGroundedJson(
+      prompt,
+      systemInstruction,
+      headlines,
+      true
+    );
+    parsed = aiOutput.parsed;
+    sources = aiOutput.sources;
+  } catch (err) {
+    // Graceful degradation: never throw away real-time multi-engine RSS news & live spot prices
+    // when Gemini hits a temporary 429 rate limit, timeout, or missing key on external deployments.
+    if (headlines.length === 0 && !spotQuote) {
+      throw err;
+    }
+    usedLiveFallback = true;
+    console.warn(
+      "[fetchMarketNews] Falling back to direct multi-engine live RSS + spot feed:",
+      err instanceof Error ? err.message : String(err)
+    );
+    sources = headlines.slice(0, 10).map((h) => ({
+      title: `${h.source} — ${h.title.slice(0, 65)}`,
+      uri: h.link,
+      engine: h.engine,
+    }));
+  }
 
   const rawMarket = (parsed.market as Record<string, unknown>) ?? {};
   const category = normalizeCategory(
     rawMarket.category ?? params.category,
     `${query} ${String(rawMarket.symbol ?? "")} ${String(rawMarket.name ?? "")}`
   );
-  const symbol = cleanString(
-    rawMarket.symbol,
-    query.toUpperCase().slice(0, 16),
-    32
-  );
-  const name = cleanString(rawMarket.name, query, 100);
+
+  // Infer a clean symbol/name when operating in direct live-feed fallback mode
+  const inferSymbolFromQuery = (qStr: string): { sym: string; label: string } => {
+    const low = qStr.toLowerCase();
+    if (low.includes("xau") || low.includes("or ") || low === "or" || low.includes("gold"))
+      return { sym: "XAU/USD", label: "Or (Spot Gold)" };
+    if (low.includes("xag") || low.includes("argent") || low.includes("silver"))
+      return { sym: "XAG/USD", label: "Argent (Silver)" };
+    if (low.includes("wti") || low.includes("pétrole") || low.includes("petrole") || low.includes("oil"))
+      return { sym: "WTI", label: "Pétrole Brut WTI" };
+    if (low.includes("brent")) return { sym: "BRENT", label: "Pétrole Brent" };
+    if (low.includes("btc") || low.includes("bitcoin"))
+      return { sym: "BTC/USD", label: "Bitcoin (BTC/USD)" };
+    if (low.includes("eth") || low.includes("ethereum"))
+      return { sym: "ETH/USD", label: "Ethereum (ETH/USD)" };
+    if (low.includes("sol") || low.includes("solana"))
+      return { sym: "SOL/USD", label: "Solana (SOL/USD)" };
+    if (low.includes("eur/usd") || low.includes("eurusd"))
+      return { sym: "EUR/USD", label: "Euro / Dollar US" };
+    if (low.includes("gbp/usd") || low.includes("gbpusd"))
+      return { sym: "GBP/USD", label: "Livre / Dollar US" };
+    if (low.includes("usd/jpy") || low.includes("usdjpy"))
+      return { sym: "USD/JPY", label: "Dollar US / Yen" };
+    if (low.includes("nasdaq") || low.includes("nas100"))
+      return { sym: "NAS100", label: "Nasdaq 100" };
+    if (low.includes("s&p") || low.includes("sp500") || low.includes("spx"))
+      return { sym: "SPX500", label: "S&P 500" };
+    if (low.includes("cac")) return { sym: "CAC40", label: "CAC 40" };
+    if (low.includes("dax") || low.includes("ger40"))
+      return { sym: "GER40", label: "DAX 40" };
+    if (low.includes("nvda") || low.includes("nvidia"))
+      return { sym: "NVDA", label: "Nvidia Corp." };
+    if (low.includes("aapl") || low.includes("apple"))
+      return { sym: "AAPL", label: "Apple Inc." };
+    if (low.includes("tsla") || low.includes("tesla"))
+      return { sym: "TSLA", label: "Tesla Inc." };
+    const token = qStr.split(/\s+/)[0]?.toUpperCase().slice(0, 12) || "MARKET";
+    return { sym: token, label: qStr.slice(0, 48) };
+  };
+
+  const inferred = inferSymbolFromQuery(query);
+  const symbol = cleanString(rawMarket.symbol, inferred.sym, 32);
+  const name = cleanString(rawMarket.name, inferred.label, 100);
   const rawVol = cleanString(rawMarket.volatility, "modérée", 24).toLowerCase();
   const volatility: "faible" | "modérée" | "élevée" = rawVol.includes("élev")
     ? "élevée"
     : rawVol.includes("faib")
       ? "faible"
       : "modérée";
+
+  const inferredBiasFromSpot: MarketBias =
+    spotQuote?.changeText.startsWith("+")
+      ? "haussier"
+      : spotQuote?.changeText.startsWith("-")
+        ? "baissier"
+        : "neutre";
+
+  const inferredCatalysts =
+    headlines.length > 0
+      ? headlines.slice(0, 3).map((h) => h.title.slice(0, 95))
+      : ["Flux macroéconomiques et séances internationales"];
 
   const market: MarketOverview = {
     query,
@@ -1117,21 +1177,45 @@ Sélectionne les 6 actualités les plus fraîches et les plus pertinentes pour "
     priceChangeText: spotQuote
       ? spotQuote.changeText
       : cleanString(rawMarket.priceChangeText, "Séance active", 48),
-    bias: normalizeBias(rawMarket.bias),
+    bias: rawMarket.bias ? normalizeBias(rawMarket.bias) : inferredBiasFromSpot,
     volatility,
     macroSummary: cleanString(
       rawMarket.macroSummary,
-      `Suivi multi-sources en direct des derniers catalyseurs influençant ${name}.`,
+      spotQuote
+        ? `${name} (${symbol}) évolue actuellement autour de ${spotQuote.formattedPrice} (${spotQuote.changeText}). Les dépêches agrégées en temps réel ci-dessous reflètent les derniers catalyseurs suivis par les marchés.`
+        : `Suivi multi-sources en direct des derniers catalyseurs influençant ${name} (${symbol}).`,
       600
     ),
-    keyCatalysts: cleanStringArray(rawMarket.keyCatalysts, 4, 140),
+    keyCatalysts:
+      cleanStringArray(rawMarket.keyCatalysts, 4, 140).length > 0
+        ? cleanStringArray(rawMarket.keyCatalysts, 4, 140)
+        : inferredCatalysts,
     updatedAt: nowIso,
-    activeEngines: activeEngines.length > 0 ? activeEngines : ["Google Search"],
+    activeEngines: activeEngines.length > 0 ? activeEngines : ["Veille Marchés"],
     livePriceConfirmed: Boolean(spotQuote),
   };
 
+  const inferHeadlineImpact = (headlineText: string): MarketBias => {
+    const low = headlineText.toLowerCase();
+    if (
+      /(hausse|grimpe|record|rally|surge|soars|gains|jumps|bullish|rebond|monte|soutenu|achats)/.test(
+        low
+      )
+    ) {
+      return "haussier";
+    }
+    if (
+      /(baisse|chute|recul|plonge|drops|falls|slumps|bearish|selloff|pression|repli|craint)/.test(
+        low
+      )
+    ) {
+      return "baissier";
+    }
+    return inferredBiasFromSpot;
+  };
+
   const rawNews = Array.isArray(parsed.news) ? parsed.news : [];
-  const news: MarketNewsItem[] = rawNews
+  let news: MarketNewsItem[] = rawNews
     .slice(0, 6)
     .map((entry, idx) => {
       const item = (entry ?? {}) as Record<string, unknown>;
@@ -1198,6 +1282,26 @@ Sélectionne les 6 actualités les plus fraîches et les plus pertinentes pour "
     })
     .filter((item) => Boolean(item.title));
 
+  if (news.length === 0 && headlines.length > 0) {
+    news = headlines.slice(0, 6).map((h, idx) => {
+      const impact = inferHeadlineImpact(h.title);
+      return {
+        id: sanitizeId(`${symbol}-${idx + 1}-${h.title.slice(0, 28)}`, `news-${idx + 1}`),
+        title: cleanString(h.title, `Actualité ${symbol} #${idx + 1}`, 200),
+        summary: `Dépêche publiée par ${h.source} (${h.pubDateLabel}) concernant la dynamique actuelle de ${name} (${symbol}). Cliquez pour ouvrir le dossier technique et les scénarios de trading.`,
+        sourceName: cleanString(h.source, "Veille Marchés", 60),
+        sourceEngine: cleanString(h.engine, "Veille Web", 40),
+        sourceUrl: h.link,
+        publishedLabel: h.pubDateLabel,
+        publishedAtIso: h.pubDateIso,
+        impact,
+        impactStrength: idx < 2 ? "fort" : "modéré",
+        visualTheme: normalizeVisualTheme("", category, h.title),
+        angle: `Lecture des niveaux clés et plan de gestion du risque sur ${symbol}.`,
+      };
+    });
+  }
+
   if (news.length === 0) {
     const err = new Error(
       "Aucune actualité récente structurée n'a pu être extraite pour ce marché. Essayez un autre libellé."
@@ -1213,7 +1317,7 @@ Sélectionne les 6 actualités les plus fraîches et les plus pertinentes pour "
   };
 
   newsCache.set(cacheKey, {
-    expiresAt: Date.now() + NEWS_CACHE_TTL_MS,
+    expiresAt: Date.now() + (usedLiveFallback ? 2 * 60 * 1000 : NEWS_CACHE_TTL_MS),
     value: result,
   });
 
@@ -1469,12 +1573,31 @@ Retourne STRICTEMENT cet objet JSON :
 
 Assure-toi que les valeurs de chartData correspondent bien à l'échelle de prix réelle de ${marketSymbol} (${anchoredPrice || "échelle réelle du marché"}).`;
 
-  const { parsed, sources } = await generateGroundedJson(
-    prompt,
-    systemInstruction,
-    headlines,
-    true
-  );
+  let parsed: Record<string, unknown> = {};
+  let sources: GroundedSource[] = [];
+  let usedDossierFallback = false;
+
+  try {
+    const aiOutput = await generateGroundedJson(
+      prompt,
+      systemInstruction,
+      headlines,
+      true
+    );
+    parsed = aiOutput.parsed;
+    sources = aiOutput.sources;
+  } catch (err) {
+    usedDossierFallback = true;
+    console.warn(
+      "[generateEditorialDossier] Falling back to live-anchored quantitative dossier:",
+      err instanceof Error ? err.message : String(err)
+    );
+    sources = headlines.slice(0, 8).map((h) => ({
+      title: `${h.source} — ${h.title.slice(0, 65)}`,
+      uri: h.link,
+      engine: h.engine,
+    }));
+  }
 
   const fallbackPrice =
     spotQuote?.price ?? buildFallbackBasePrice(marketSymbol, category);
@@ -1783,7 +1906,7 @@ Assure-toi que les valeurs de chartData correspondent bien à l'échelle de prix
   };
 
   articleCache.set(cacheKey, {
-    expiresAt: Date.now() + ARTICLE_CACHE_TTL_MS,
+    expiresAt: Date.now() + (usedDossierFallback ? 2 * 60 * 1000 : ARTICLE_CACHE_TTL_MS),
     value: dossier,
   });
 

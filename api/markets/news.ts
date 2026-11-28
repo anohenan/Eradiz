@@ -12,13 +12,26 @@ interface VercelResponse extends ServerResponse {
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+
+  if (req.method === "OPTIONS") {
+    res.status(204).end();
+    return;
+  }
+
   if (req.method !== "POST") {
     res.status(405).json({ error: "Méthode non autorisée." });
     return;
   }
 
   try {
-    const body = (req.body ?? {}) as Record<string, unknown>;
+    let body: Record<string, unknown> = {};
+    if (typeof req.body === "string") {
+      body = (JSON.parse(req.body || "{}") as Record<string, unknown>) ?? {};
+    } else if (req.body && typeof req.body === "object") {
+      body = req.body;
+    }
+
     const result = await fetchMarketNews({
       query: typeof body.query === "string" ? body.query : "",
       category: typeof body.category === "string" ? body.category : undefined,
