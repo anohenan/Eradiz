@@ -1,6 +1,6 @@
 {
   "name": "Eradiz",
-  "description": "Eradiz — Plateforme d'actualités de marché en direct, analyses éditoriales IA, graphiques techniques et stratégies de trading (Or, Forex, Crypto).",
+  "description": "Eradiz (eradiz.site) : actualités en direct sur l'Or (XAU/USD), Forex, Crypto et Indices, graphiques TradingView et stratégies de trading par niveau.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

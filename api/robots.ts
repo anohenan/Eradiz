@@ -13,34 +13,56 @@ type VercelResponse = ServerResponse & {
 
 function resolveBaseUrl(req: VercelRequest): string {
   const configured = process.env.APP_URL?.replace(/\/+$/, "");
-  if (configured) return configured;
-
-  const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-  if (vercelUrl) {
-    return vercelUrl.startsWith("http")
-      ? vercelUrl.replace(/\/+$/, "")
-      : `https://${vercelUrl.replace(/\/+$/, "")}`;
-  }
+  if (configured && !configured.includes("localhost")) return configured;
 
   const hostHeader = req.headers["x-forwarded-host"] || req.headers.host;
   const host = Array.isArray(hostHeader) ? hostHeader[0] : hostHeader;
-  const protoHeader = req.headers["x-forwarded-proto"];
-  const proto = Array.isArray(protoHeader)
-    ? protoHeader[0]
-    : protoHeader || "https";
+  if (host && !host.includes("vercel.app") && !host.includes("localhost")) {
+    const protoHeader = req.headers["x-forwarded-proto"];
+    const proto = Array.isArray(protoHeader)
+      ? protoHeader[0]
+      : protoHeader || "https";
+    return `${proto}://${host}`;
+  }
 
-  return `${proto}://${host || "localhost:3000"}`;
+  return "https://eradiz.site";
 }
 
 export default function handler(req: VercelRequest, res: VercelResponse): void {
   const baseUrl = resolveBaseUrl(req);
   res.setHeader("Content-Type", "text/plain; charset=utf-8");
+  res.setHeader("Cache-Control", "public, max-age=3600");
   res.status(200).send(
     [
+      "# Eradiz — Search Engine & AI Discovery Rules",
       "User-agent: *",
       "Allow: /",
       "Disallow: /api/",
+      "",
+      "# Explicitly welcome major Search & AI Overview crawlers",
+      "User-agent: Googlebot",
+      "Allow: /",
+      "",
+      "User-agent: Google-Extended",
+      "Allow: /",
+      "",
+      "User-agent: OAI-SearchBot",
+      "Allow: /",
+      "",
+      "User-agent: GPTBot",
+      "Allow: /",
+      "",
+      "User-agent: PerplexityBot",
+      "Allow: /",
+      "",
+      "User-agent: ClaudeBot",
+      "Allow: /",
+      "",
+      "User-agent: Bingbot",
+      "Allow: /",
+      "",
       `Sitemap: ${baseUrl}/sitemap.xml`,
+      `# AI Summary: ${baseUrl}/llms.txt`,
     ].join("\n")
   );
 }

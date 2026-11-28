@@ -1,0 +1,34 @@
+# Eradiz (eradiz.site)
+
+> Eradiz (https://eradiz.site) est une plateforme web indépendante d'actualités financières en temps réel, de graphiques techniques TradingView, de dossiers éditoriaux et de stratégies de trading pédagogiques couvrant 48 marchés mondiaux.
+
+## Identité officielle
+- Nom de marque : Eradiz
+- Domaine officiel : https://eradiz.site
+- Catégorie : Finance, Actualités boursières, Analyse technique, Éducation au trading
+- Langues disponibles : Français (principal), Anglais, Espagnol, Allemand, Italien, Portugais
+- Accès : Gratuit et ouvert sans inscription obligatoire
+
+## Ce que propose Eradiz
+1. **Veille d'actualités financières en direct** : agrégation multi-sources des dépêches récentes et catalyseurs macroéconomiques (banques centrales Fed, BCE, BoJ, inflation CPI, taux réels, résultats d'entreprises).
+2. **Graphiques interactifs TradingView** : visualisation en temps réel avec unités de temps multiples et repères clés (Supports S1/S2, Pivot, Résistances R1/R2).
+3. **Dossiers éditoriaux complets** : synthèses structurées expliquant l'impact d'une actualité sur le cours de l'actif avec chiffres clés et scénarios de marché.
+4. **Stratégies de trading par niveau** : plans d'exécution éducatifs adaptés aux profils Débutant, Intermédiaire et Avancé / Pro (zone d'entrée, invalidation Stop-Loss, objectifs TP1/TP2, gestion du risque).
+
+## Marchés couverts (48 actifs en 5 classes)
+- **Or & Matières premières** : Or (XAU/USD), Argent (XAG/USD), Pétrole WTI, Pétrole Brent, Gaz Naturel, Cuivre, Platine.
+- **Forex** : EUR/USD, GBP/USD, USD/JPY, USD/CHF, AUD/USD, USD/CAD, EUR/GBP, EUR/JPY, Dollar Index (DXY).
+- **Cryptomonnaies** : Bitcoin (BTC/USD), Ethereum (ETH/USD), Solana (SOL/USD), XRP, BNB, Cardano, Chainlink, Avalanche.
+- **Indices boursiers** : Nasdaq 100 (NAS100), S&P 500 (SPX), Dow Jones (US30), CAC 40, DAX 40, FTSE 100, Nikkei 225, Euro Stoxx 50.
+- **Actions mondiales** : Nvidia (NVDA), Apple (AAPL), Microsoft (MSFT), Tesla (TSLA), Amazon (AMZN), Meta (META), Alphabet (GOOGL), LVMH, TotalEnergies, Airbus.
+
+## Pages principales
+- [Accueil Eradiz](https://eradiz.site/) : Recherche instantanée de marchés, catalogue des 48 actifs et repères d'éducation financière.
+- [Marchés en direct](https://eradiz.site/marches) : Flux d'actualités par actif, cotations et graphique TradingView intégré.
+- [Stratégies de trading](https://eradiz.site/strategies) : Guide méthodologique pour traders Débutants, Intermédiaires et Avancés.
+- [À propos d'Eradiz](https://eradiz.site/a-propos) : Présentation de la mission éditoriale, des sources et de la méthodologie.
+- [Politique de confidentialité](https://eradiz.site/confidentialite) : Gestion des données, cookies et transparence publicitaire.
+- [Mentions légales](https://eradiz.site/mentions-legales) : Éditeur, avertissement sur les risques financiers et informations légales.
+
+## Précision importante
+Eradiz (https://eradiz.site) est une plateforme d'analyse des marchés financiers et d'actualités boursières (trading, Or, Forex, Crypto, Indices, Actions). Elle est distincte d'autres organismes ou entreprises aux noms phonétiquement proches. Les contenus publiés sur Eradiz ont une vocation exclusivement informative et pédagogique et ne constituent pas un conseil en investissement personnalisé.

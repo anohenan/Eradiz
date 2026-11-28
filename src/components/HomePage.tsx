@@ -5,6 +5,7 @@ import {
   BookmarkCheck,
   TrendingUp,
 } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   EDITORIAL_IMAGES,
   FEATURED_MARKETS,
@@ -21,6 +22,8 @@ import { AdSenseUnit } from "./AdSenseUnit";
 import { LanguageSelector } from "./LanguageSelector";
 import { MarketLogo, MarketLogoBanner } from "./MarketLogo";
 import { MarketSearchBar } from "./MarketSearchBar";
+
+const EASE_SMOOTH: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 interface HomePageProps {
   onSelectMarket: (query: string, category?: MarketCategory) => void;
@@ -99,7 +102,23 @@ export function HomePage({
   const watchlistIds = new Set(watchlist.map((w) => w.id));
 
   return (
-    <div className="bg-[#05070B] text-white">
+    <div className="relative bg-[#05070B] text-white">
+      {/* Slim indeterminate Cobalt sweep bar when launching a market query */}
+      <AnimatePresence>
+        {isSearching && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="pointer-events-none fixed top-16 inset-x-0 z-30 h-[2px] bg-white/5 overflow-hidden"
+            aria-hidden="true"
+          >
+            <div className="h-full w-1/2 bg-gradient-to-r from-transparent via-[#3B82F6] to-transparent loading-bar-sweep" />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* 1. HERO SECTION — Full-bleed dark editorial presence */}
       <section className="relative overflow-hidden border-b border-white/10">
         <div className="absolute inset-0">
@@ -230,98 +249,118 @@ export function HomePage({
           </div>
         </div>
 
-        {/* Clean Single-Elevation Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visibleMarkets.map((market) => {
-            const saved = watchlistIds.has(getWatchlistDocId(market.symbol));
+        {/* Clean Single-Elevation Grid with smooth filter & expand transitions */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${activeFilter}-${showAllMarkets ? "all" : "flagship"}`}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            {visibleMarkets.map((market, idx) => {
+              const saved = watchlistIds.has(getWatchlistDocId(market.symbol));
 
-            return (
-              <article
-                key={market.symbol}
-                className="group bg-[#0B101A] border border-white/10 hover:border-[#2563EB]/60 rounded-xl overflow-hidden transition-colors duration-200 flex flex-col"
-              >
-                <button
-                  type="button"
-                  onClick={() => onSelectMarket(market.query, market.category)}
-                  className="w-full text-left focus-visible:outline-none"
+              return (
+                <motion.article
+                  key={market.symbol}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.26,
+                    delay: Math.min(idx * 0.025, 0.22),
+                    ease: EASE_SMOOTH,
+                  }}
+                  className="group bg-[#0B101A] border border-white/10 hover:border-[#2563EB]/60 rounded-xl overflow-hidden transition-colors duration-200 flex flex-col"
                 >
-                  <MarketLogoBanner
-                    symbol={market.symbol}
-                    name={market.name}
-                    categoryLabel={t.categories[market.category]}
-                    subtitle={market.sessionNote}
-                  />
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => onSelectMarket(market.query, market.category)}
+                    className="w-full text-left focus-visible:outline-none"
+                  >
+                    <MarketLogoBanner
+                      symbol={market.symbol}
+                      name={market.name}
+                      categoryLabel={t.categories[market.category]}
+                      subtitle={market.sessionNote}
+                    />
+                  </button>
 
-                <div className="p-5 flex-1 flex flex-col">
-                  <div className="flex items-start justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={() => onSelectMarket(market.query, market.category)}
-                      className="text-left focus-visible:outline-none"
-                    >
-                      <h3 className="font-display text-lg font-bold text-white group-hover:text-[#60A5FA] transition-colors">
-                        {market.name}
-                      </h3>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onToggleWatchlist({
-                          symbol: market.symbol,
-                          name: market.name,
-                          category: market.category,
-                          query: market.query,
-                        })
-                      }
-                      className={`p-2 rounded-lg border transition-colors shrink-0 ${
-                        saved
-                          ? "bg-[#2563EB]/15 border-[#2563EB]/50 text-[#60A5FA]"
-                          : "bg-transparent border-white/10 text-slate-400 hover:text-white hover:border-white/25"
-                      }`}
-                      title={
-                        saved ? "Retirer des favoris" : "Ajouter aux favoris"
-                      }
-                      aria-label={
-                        saved
-                          ? `Retirer ${market.name} des favoris`
-                          : `Ajouter ${market.name} aux favoris`
-                      }
-                    >
-                      {saved ? (
-                        <BookmarkCheck className="w-4 h-4" />
-                      ) : (
-                        <Bookmark className="w-4 h-4" />
-                      )}
-                    </button>
+                  <div className="p-5 flex-1 flex flex-col">
+                    <div className="flex items-start justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onSelectMarket(market.query, market.category)
+                        }
+                        className="text-left focus-visible:outline-none"
+                      >
+                        <h3 className="font-display text-lg font-bold text-white group-hover:text-[#60A5FA] transition-colors">
+                          {market.name}
+                        </h3>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onToggleWatchlist({
+                            symbol: market.symbol,
+                            name: market.name,
+                            category: market.category,
+                            query: market.query,
+                          })
+                        }
+                        className={`p-2 rounded-lg border transition-colors shrink-0 ${
+                          saved
+                            ? "bg-[#2563EB]/15 border-[#2563EB]/50 text-[#60A5FA]"
+                            : "bg-transparent border-white/10 text-slate-400 hover:text-white hover:border-white/25"
+                        }`}
+                        title={
+                          saved ? "Retirer des favoris" : "Ajouter aux favoris"
+                        }
+                        aria-label={
+                          saved
+                            ? `Retirer ${market.name} des favoris`
+                            : `Ajouter ${market.name} aux favoris`
+                        }
+                      >
+                        {saved ? (
+                          <BookmarkCheck className="w-4 h-4" />
+                        ) : (
+                          <Bookmark className="w-4 h-4" />
+                        )}
+                      </button>
+                    </div>
+
+                    <p className="text-sm text-slate-300 mt-2 leading-relaxed">
+                      {market.tagline}
+                    </p>
+
+                    <p className="text-xs text-slate-400 mt-4 pt-3 border-t border-white/8">
+                      {market.keyDrivers}
+                    </p>
+
+                    <div className="mt-4 pt-2 flex items-center justify-between gap-3">
+                      <span className="text-[11px] text-slate-500">
+                        {market.sessionNote}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onSelectMarket(market.query, market.category)
+                        }
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#60A5FA] hover:text-white transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <span>{t.home.newsAction}</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                      </button>
+                    </div>
                   </div>
-
-                  <p className="text-sm text-slate-300 mt-2 leading-relaxed">
-                    {market.tagline}
-                  </p>
-
-                  <p className="text-xs text-slate-400 mt-4 pt-3 border-t border-white/8">
-                    {market.keyDrivers}
-                  </p>
-
-                  <div className="mt-4 pt-2 flex items-center justify-between gap-3">
-                    <span className="text-[11px] text-slate-500">
-                      {market.sessionNote}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onSelectMarket(market.query, market.category)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#60A5FA] hover:text-white transition-colors whitespace-nowrap shrink-0"
-                    >
-                      <span>{t.home.newsAction}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                </motion.article>
+              );
+            })}
+          </motion.div>
+        </AnimatePresence>
 
         {activeFilter === "all" && (
           <div className="mt-10 flex justify-center">

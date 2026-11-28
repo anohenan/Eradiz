@@ -15,19 +15,23 @@ export default defineConfig(() => {
         manifestFilename: 'manifest.json',
         includeAssets: [
           'favicon.ico',
-          'icon.svg',
+          'favicon-48x48.png',
+          'favicon-96x96.png',
+          'favicon-144x144.png',
+          'eradiz-logo.png',
           'apple-touch-icon.png',
           'pwa-192x192.png',
           'pwa-512x512.png',
           'pwa-maskable-512x512.png',
           'og-image.jpg',
+          'llms.txt',
         ],
         manifest: {
           id: '/',
           name: 'Eradiz',
           short_name: 'Eradiz',
           description:
-            'Actualités internet, analyses éditoriales IA, graphiques techniques et stratégies de trading sur l’Or, le Forex et les Cryptomonnaies.',
+            'Eradiz (eradiz.site) : actualités en direct sur l’Or (XAU/USD), Forex, Crypto et Indices, graphiques TradingView et stratégies de trading par niveau.',
           start_url: '/',
           scope: '/',
           display: 'standalone',
@@ -61,7 +65,14 @@ export default defineConfig(() => {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,webp,woff,woff2}'],
           globIgnores: ['assets/aistudio/**'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-          navigateFallbackDenylist: [/^\/__/, /^\/api/, /^\/ads\.txt$/],
+          navigateFallbackDenylist: [
+            /^\/__/,
+            /^\/api/,
+            /^\/ads\.txt$/,
+            /^\/llms\.txt$/,
+            /^\/robots\.txt$/,
+            /^\/sitemap\.xml$/,
+          ],
           runtimeCaching: [
             {
               urlPattern: /\/api\/.*/i,

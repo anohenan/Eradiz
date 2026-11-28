@@ -568,6 +568,97 @@ export function App() {
     }
   };
 
+  // Support Schema.org SearchAction & direct deep links (/marches?q=XAU/USD)
+  const initialQueryHandledRef = useRef(false);
+  useEffect(() => {
+    if (initialQueryHandledRef.current) return;
+    initialQueryHandledRef.current = true;
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q")?.trim();
+    if (q && q.length >= 2) {
+      void handleSearchMarket(q, undefined, false);
+    }
+  }, [handleSearchMarket]);
+
+  // Dynamic per-route SEO metadata (title, description, canonical, OpenGraph)
+  useEffect(() => {
+    const defaultTitle =
+      "Eradiz — Actualités Bourse, Or, Forex, Crypto & Trading";
+    const defaultDesc =
+      "Eradiz (eradiz.site) : actualités en direct sur l'Or (XAU/USD), Forex, Crypto et Indices, graphiques TradingView et stratégies de trading par niveau.";
+
+    let title = defaultTitle;
+    let description = defaultDesc;
+
+    if (view === "market") {
+      if (newsData?.market) {
+        title = `${newsData.market.name} (${newsData.market.symbol}) — Cours, Actualités & Analyse | Eradiz`;
+        description =
+          newsData.market.macroSummary?.slice(0, 155) ||
+          `Actualités en direct, graphique TradingView et analyse technique sur ${newsData.market.name} (${newsData.market.symbol}) sur Eradiz.`;
+      } else {
+        title = "Marchés en Direct (Or, Forex, Crypto, Indices, Actions) — Eradiz";
+        description =
+          "Explorez 48 marchés financiers en temps réel sur Eradiz (eradiz.site) : Or XAU/USD, Forex, Cryptos, Indices et Actions avec graphiques TradingView.";
+      }
+    } else if (view === "article" && dossier) {
+      title = `${dossier.headline.slice(0, 56)} — Eradiz`;
+      description = dossier.standfirst?.slice(0, 158) || defaultDesc;
+    } else if (view === "strategies") {
+      title = "Stratégies de Trading par Niveau (Débutant à Pro) — Eradiz";
+      description =
+        "Apprenez les plans d'exécution, niveaux S1/S2/R1/R2 et règles de gestion du risque sur Eradiz (eradiz.site).";
+    } else if (view === "about") {
+      title = "À propos d'Eradiz (eradiz.site) — Mission & Méthodologie";
+      description =
+        "Découvrez Eradiz (eradiz.site), plateforme indépendante d'actualités financières, d'analyse technique TradingView et d'éducation au trading.";
+    } else if (view === "privacy") {
+      title = "Politique de confidentialité & Cookies — Eradiz";
+      description =
+        "Consultez la politique de confidentialité, la gestion des données et la transparence publicitaire d'Eradiz (eradiz.site).";
+    } else if (view === "legal") {
+      title = "Mentions légales & Avertissement sur les risques — Eradiz";
+      description =
+        "Mentions légales, conditions d'utilisation et avertissement sur les risques des marchés financiers sur Eradiz (eradiz.site).";
+    }
+
+    document.title = title;
+
+    const setMeta = (attr: "name" | "property", key: string, value: string) => {
+      let el = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", value);
+    };
+
+    const canonicalOrigin =
+      window.location.hostname === "eradiz.site" ||
+      window.location.hostname === "www.eradiz.site"
+        ? "https://eradiz.site"
+        : window.location.origin;
+    const canonicalUrl = `${canonicalOrigin}${window.location.pathname}`;
+
+    setMeta("name", "description", description);
+    setMeta("property", "og:title", title);
+    setMeta("property", "og:description", description);
+    setMeta("property", "og:url", canonicalUrl);
+    setMeta("name", "twitter:title", title);
+    setMeta("name", "twitter:description", description);
+
+    let canonicalEl = document.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]'
+    );
+    if (!canonicalEl) {
+      canonicalEl = document.createElement("link");
+      canonicalEl.setAttribute("rel", "canonical");
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute("href", canonicalUrl);
+  }, [view, newsData, dossier]);
+
   const isDedicatedDossierPage = view === "article";
 
   return (

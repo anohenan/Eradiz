@@ -6,53 +6,225 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <title>Eradiz — Actualités, Analyses &amp; Stratégies de Trading en Direct</title>
+    <title>Eradiz — Actualités Bourse, Or, Forex, Crypto &amp; Trading</title>
     <meta
       name="description"
-      content="Recherchez les actualités en temps réel sur l'Or (XAU/USD), le Forex (EUR/USD, DXY) et les Cryptomonnaies. Dossiers éditoriaux IA, graphiques techniques et stratégies pour débutants, intermédiaires et traders avancés."
+      content="Eradiz (eradiz.site) : actualités en direct sur l'Or (XAU/USD), Forex, Crypto et Indices, graphiques TradingView et stratégies de trading par niveau."
     />
     <meta
       name="keywords"
-      content="trading, actualités bourse, analyse or XAUUSD, analyse forex EURUSD, bitcoin actualités, stratégies trading débutant, graphique support résistance, Eradiz"
+      content="Eradiz, eradiz.site, actualités marchés financiers, trading, analyse or XAU/USD, analyse forex EUR/USD, bitcoin BTC actualités, Nasdaq 100, CAC 40, graphiques TradingView, stratégies de trading"
     />
     <meta name="author" content="Eradiz" />
+    <meta name="application-name" content="Eradiz" />
     <meta
       name="robots"
-      content="index, follow, max-image-preview:large, max-snippet:-1"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://eradiz.site/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Eradiz AI Overview &amp; LLMs Guide"
+      href="https://eradiz.site/llms.txt"
     />
 
+    <!-- Favicons & Brand Icons (Google Search requires multiples of 48px PNG/ICO) -->
     <meta name="theme-color" content="#05070B" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
     <meta name="apple-mobile-web-app-title" content="Eradiz" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="/favicon-48x48.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="96x96"
+      href="/favicon-96x96.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="144x144"
+      href="/favicon-144x144.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/pwa-192x192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="/pwa-512x512.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/apple-touch-icon.png"
+    />
 
     <!-- OpenGraph -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eradiz.site/" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content="Eradiz" />
     <meta
       property="og:title"
-      content="Eradiz — Actualités, Analyses &amp; Stratégies de Trading en Direct"
+      content="Eradiz — Actualités Bourse, Or, Forex, Crypto &amp; Trading"
     />
     <meta
       property="og:description"
-      content="Veille d'actualités internet sur l'Or, le Forex et les Cryptos, dossiers éditoriaux complets avec graphiques et stratégies par niveau."
+      content="Eradiz (eradiz.site) : actualités en direct sur l'Or (XAU/USD), Forex, Crypto et Indices, graphiques TradingView et stratégies de trading par niveau."
+    />
+    <meta property="og:image" content="https://eradiz.site/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Eradiz — Plateforme d'actualités marchés financiers, graphiques TradingView et stratégies de trading"
     />
 
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Eradiz — Actualités, Analyses &amp; Stratégies de Trading en Direct"
+      content="Eradiz — Actualités Bourse, Or, Forex, Crypto &amp; Trading"
     />
     <meta
       name="twitter:description"
-      content="Veille d'actualités internet sur l'Or, le Forex et les Cryptos, dossiers éditoriaux complets avec graphiques et stratégies par niveau."
+      content="Eradiz (eradiz.site) : actualités en direct sur l'Or (XAU/USD), Forex, Crypto et Indices, graphiques TradingView et stratégies de trading par niveau."
     />
+    <meta name="twitter:image" content="https://eradiz.site/og-image.jpg" />
+
+    <!-- Schema.org Structured Data (JSON-LD) for Google Search & AI Overviews -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://eradiz.site/#organization",
+            "name": "Eradiz",
+            "alternateName": [
+              "eradiz.site",
+              "Eradiz Markets",
+              "Eradiz Trading"
+            ],
+            "url": "https://eradiz.site/",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://eradiz.site/#logo",
+              "url": "https://eradiz.site/pwa-512x512.png",
+              "contentUrl": "https://eradiz.site/pwa-512x512.png",
+              "width": 512,
+              "height": 512,
+              "caption": "Logo officiel Eradiz"
+            },
+            "image": "https://eradiz.site/og-image.jpg",
+            "description": "Eradiz (eradiz.site) est une plateforme indépendante d'actualités financières en direct, de graphiques techniques TradingView, de dossiers éditoriaux et de stratégies de trading éducatives sur 48 marchés (Or XAU/USD, Forex, Cryptomonnaies, Indices boursiers et Actions).",
+            "knowsAbout": [
+              "Marchés financiers",
+              "Cours de l'Or (XAU/USD)",
+              "Forex (EUR/USD, GBP/USD, USD/JPY)",
+              "Cryptomonnaies (Bitcoin, Ethereum, Solana)",
+              "Indices boursiers (Nasdaq 100, S&P 500, CAC 40, DAX 40)",
+              "Analyse technique TradingView",
+              "Gestion du risque et stratégies de trading"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://eradiz.site/#website",
+            "url": "https://eradiz.site/",
+            "name": "Eradiz",
+            "alternateName": "eradiz.site",
+            "description": "Plateforme d'actualités financières en temps réel, dossiers d'analyse et stratégies de trading sur 48 marchés mondiaux.",
+            "inLanguage": ["fr", "en", "es", "de", "it", "pt"],
+            "publisher": {
+              "@id": "https://eradiz.site/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://eradiz.site/marches?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://eradiz.site/#webapp",
+            "name": "Eradiz",
+            "url": "https://eradiz.site/",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Web",
+            "browserRequirements": "Requires JavaScript. Modern web browser.",
+            "inLanguage": "fr",
+            "publisher": {
+              "@id": "https://eradiz.site/#organization"
+            },
+            "description": "Veille financière multi-sources sur 48 actifs (Or, Matières premières, Forex, Cryptomonnaies, Indices, Actions) avec graphiques TradingView interactifs, niveaux S1/S2/Pivot/R1/R2 et plans de trading Débutant, Intermédiaire et Avancé.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            },
+            "featureList": [
+              "Actualités financières en temps réel sur 48 marchés",
+              "Graphiques interactifs TradingView en direct",
+              "Dossiers éditoriaux complets avec chiffres clés et catalyseurs macroéconomiques",
+              "Niveaux techniques supports S1/S2, pivot et résistances R1/R2",
+              "Stratégies de trading pédagogiques par niveau : Débutant, Intermédiaire, Avancé",
+              "Interface multilingue en 6 langues"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://eradiz.site/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Qu'est-ce que Eradiz (eradiz.site) ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Eradiz (https://eradiz.site) est une plateforme web gratuite dédiée à la veille d'actualités sur les marchés financiers, à l'analyse technique via TradingView et aux stratégies de trading pédagogiques adaptées aux niveaux Débutant, Intermédiaire et Avancé."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Quels marchés financiers sont suivis sur Eradiz ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Eradiz couvre 48 actifs répartis en 5 classes : Or (XAU/USD) et matières premières (Argent, Pétrole WTI, Gaz naturel), Forex (EUR/USD, GBP/USD, USD/JPY, DXY), Cryptomonnaies (Bitcoin BTC, Ethereum ETH, Solana SOL), Indices mondiaux (Nasdaq 100, S&P 500, CAC 40, DAX 40) et grandes Actions (Nvidia, Apple, Tesla, Microsoft)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "L'accès aux analyses et graphiques sur Eradiz est-il gratuit ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Oui, la consultation des actualités de marché, des graphiques interactifs TradingView, des dossiers éditoriaux et du guide des stratégies sur eradiz.site est accessible gratuitement et sans inscription obligatoire."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -69,8 +241,41 @@
       crossorigin="anonymous"
     ></script>
   </head>
-  <body class="bg-[#05070B] text-white antialiased selection:bg-[#2563EB] selection:text-white">
-    <div id="root"></div>
+  <body
+    class="bg-[#05070B] text-white antialiased selection:bg-[#2563EB] selection:text-white"
+  >
+    <div id="root">
+      <!-- Semantic crawlable shell for Search Engines & AI Overviews prior to React hydration -->
+      <main
+        style="min-height:100vh;background:#05070B;color:#F8FAFC;font-family:'DM Sans',system-ui,sans-serif;padding:48px 24px;max-width:1040px;margin:0 auto;"
+      >
+        <header style="display:flex;align-items:center;gap:12px;margin-bottom:32px;">
+          <img
+            src="/eradiz-logo.png"
+            alt="Logo officiel Eradiz"
+            width="36"
+            height="36"
+            style="border-radius:8px;"
+          />
+          <strong style="font-size:20px;letter-spacing:-0.02em;">Eradiz</strong>
+          <span style="color:#60A5FA;font-size:13px;">eradiz.site</span>
+        </header>
+        <h1 style="font-size:32px;line-height:1.15;margin:0 0 16px;">
+          Eradiz — Actualités des marchés financiers, analyses &amp; stratégies de trading en direct
+        </h1>
+        <p style="color:#CBD5E1;font-size:16px;line-height:1.65;max-width:740px;margin:0 0 24px;">
+          Eradiz (eradiz.site) est une plateforme d'actualités financières en temps réel, de graphiques interactifs TradingView et de dossiers d'analyse couvrant 48 marchés : Or (XAU/USD), Matières premières, Forex (EUR/USD, GBP/USD, USD/JPY), Cryptomonnaies (Bitcoin, Ethereum, Solana), Indices boursiers (Nasdaq 100, S&amp;P 500, CAC 40, DAX 40) et grandes Actions (Nvidia, Apple, Tesla).
+        </p>
+        <nav aria-label="Sections principales Eradiz" style="display:flex;flex-wrap:wrap;gap:16px;font-size:14px;">
+          <a href="/marches" style="color:#60A5FA;">Marchés en direct</a>
+          <a href="/strategies" style="color:#60A5FA;">Guide des stratégies de trading</a>
+          <a href="/a-propos" style="color:#60A5FA;">À propos d'Eradiz</a>
+          <a href="/confidentialite" style="color:#60A5FA;">Confidentialité</a>
+          <a href="/mentions-legales" style="color:#60A5FA;">Mentions légales</a>
+          <a href="/llms.txt" style="color:#60A5FA;">Guide IA (llms.txt)</a>
+        </nav>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
