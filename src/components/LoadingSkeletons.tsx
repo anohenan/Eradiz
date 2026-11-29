@@ -114,6 +114,60 @@ export function MarketOverviewSkeleton({
   );
 }
 
+export function MarketForecastSkeleton() {
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -6 }}
+      transition={{ duration: 0.25, ease: EASE_SMOOTH }}
+      className="bg-[#0B101A] border border-white/10 rounded-xl p-6 sm:p-8 space-y-6"
+      aria-label="Chargement des prévisions détaillées pour débutants"
+    >
+      <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5 pb-6 border-b border-white/10">
+        <div className="flex-1 space-y-3">
+          <div className="h-3.5 w-64 max-w-full rounded skeleton-block" />
+          <div className="h-6 w-96 max-w-full rounded-md skeleton-block-strong" />
+          <div className="h-3.5 w-full max-w-2xl rounded skeleton-block" />
+          <div className="h-3.5 w-5/6 max-w-xl rounded skeleton-block" />
+        </div>
+        <div className="lg:w-72 shrink-0 bg-[#05070B] border border-white/8 rounded-xl p-4 space-y-2.5">
+          <div className="h-3 w-36 rounded skeleton-block" />
+          <div className="h-5 w-44 rounded skeleton-block-strong" />
+          <div className="h-3 w-full rounded skeleton-block" />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {[0, 1, 2].map((i) => (
+          <div
+            key={i}
+            className="bg-[#05070B] border border-white/8 rounded-xl p-4 space-y-2.5"
+          >
+            <div className="h-3 w-28 rounded skeleton-block" />
+            <div className="h-6 w-32 rounded-md skeleton-block-strong" />
+            <div className="h-3 w-full rounded skeleton-block" />
+          </div>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {[0, 1].map((i) => (
+          <div
+            key={i}
+            className="bg-[#05070B] border border-white/8 rounded-xl p-5 space-y-3"
+          >
+            <div className="h-4 w-56 rounded skeleton-block-strong" />
+            <div className="h-9 w-full rounded-lg skeleton-block" />
+            <div className="h-3.5 w-11/12 rounded skeleton-block" />
+            <div className="h-3.5 w-3/4 rounded skeleton-block" />
+          </div>
+        ))}
+      </div>
+    </motion.section>
+  );
+}
+
 export function MarketNewsGridSkeleton() {
   return (
     <motion.section

@@ -22,9 +22,11 @@ import type {
 import { useLanguage } from "../contexts/LanguageContext";
 import { AdSenseUnit } from "./AdSenseUnit";
 import {
+  MarketForecastSkeleton,
   MarketNewsGridSkeleton,
   MarketOverviewSkeleton,
 } from "./LoadingSkeletons";
+import { MarketBeginnerForecastCard } from "./MarketBeginnerForecastCard";
 import { MarketLogo, MarketLogoBanner } from "./MarketLogo";
 import { MarketSearchBar } from "./MarketSearchBar";
 import { TradingViewChartWidget } from "./TradingViewChartWidget";
@@ -493,9 +495,14 @@ export function MarketNewsView({
             )
           )}
 
-          {/* 3. News Grid Skeleton ↔ Populated News Feed with staggered reveals */}
+          {/* 3. Beginner Forecast + News Grid Skeleton ↔ Populated Feed with staggered reveals */}
           <AnimatePresence mode="wait">
-            {loading && <MarketNewsGridSkeleton key="news-grid-skeleton" />}
+            {loading && (
+              <div key="market-loading-stack" className="space-y-10">
+                <MarketForecastSkeleton />
+                <MarketNewsGridSkeleton />
+              </div>
+            )}
 
             {!loading && !error && newsData && (
               <motion.div
@@ -506,7 +513,15 @@ export function MarketNewsView({
                 transition={{ duration: 0.24, ease: EASE_SMOOTH }}
                 className="space-y-10"
               >
-                {/* Strategic AdSense Placement between Chart & News Grid */}
+                {/* Detailed Beginner-Friendly Market Forecast */}
+                {newsData.forecast && (
+                  <MarketBeginnerForecastCard
+                    market={newsData.market}
+                    forecast={newsData.forecast}
+                  />
+                )}
+
+                {/* Strategic AdSense Placement between Forecast & News Grid */}
                 <AdSenseUnit placement="market-mid" />
 
                 {/* Clickable News Articles Grid */}

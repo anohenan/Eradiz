@@ -68,8 +68,51 @@ export interface MarketNewsItem {
   angle: string;
 }
 
+export interface ForecastHorizon {
+  horizon: "court-terme" | "moyen-terme" | "long-terme";
+  label: string;
+  direction: MarketBias;
+  confidence: "élevée" | "modérée" | "prudente";
+  targetRange: string;
+  simpleExplanation: string;
+  whatToWatch: string;
+}
+
+export interface MarketBeginnerForecast {
+  headlineVerdict: string;
+  plainSummary: string;
+  bullishScenario: {
+    title: string;
+    trigger: string;
+    target: string;
+    explanation: string;
+  };
+  bearishScenario: {
+    title: string;
+    trigger: string;
+    target: string;
+    explanation: string;
+  };
+  keyLevelsExplained: {
+    floorPrice: string;
+    floorNote: string;
+    pivotPrice: string;
+    pivotNote: string;
+    ceilingPrice: string;
+    ceilingNote: string;
+  };
+  horizons: ForecastHorizon[];
+  beginnerActionPlan: string[];
+  beginnerMistakes: string[];
+  simpleGlossary: Array<{
+    term: string;
+    meaning: string;
+  }>;
+}
+
 export interface MarketNewsResponse {
   market: MarketOverview;
+  forecast?: MarketBeginnerForecast;
   news: MarketNewsItem[];
   sources: GroundedSource[];
   cached?: boolean;

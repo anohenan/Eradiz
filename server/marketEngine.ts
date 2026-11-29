@@ -47,8 +47,51 @@ export interface MarketNewsItem {
   angle: string;
 }
 
+export interface ForecastHorizon {
+  horizon: "court-terme" | "moyen-terme" | "long-terme";
+  label: string;
+  direction: MarketBias;
+  confidence: "élevée" | "modérée" | "prudente";
+  targetRange: string;
+  simpleExplanation: string;
+  whatToWatch: string;
+}
+
+export interface MarketBeginnerForecast {
+  headlineVerdict: string;
+  plainSummary: string;
+  bullishScenario: {
+    title: string;
+    trigger: string;
+    target: string;
+    explanation: string;
+  };
+  bearishScenario: {
+    title: string;
+    trigger: string;
+    target: string;
+    explanation: string;
+  };
+  keyLevelsExplained: {
+    floorPrice: string;
+    floorNote: string;
+    pivotPrice: string;
+    pivotNote: string;
+    ceilingPrice: string;
+    ceilingNote: string;
+  };
+  horizons: ForecastHorizon[];
+  beginnerActionPlan: string[];
+  beginnerMistakes: string[];
+  simpleGlossary: Array<{
+    term: string;
+    meaning: string;
+  }>;
+}
+
 export interface MarketNewsResult {
   market: MarketOverview;
+  forecast: MarketBeginnerForecast;
   news: MarketNewsItem[];
   sources: GroundedSource[];
   cached?: boolean;
@@ -1049,6 +1092,75 @@ Retourne STRICTEMENT ce JSON valide :
     "macroSummary": "Synthèse macroéconomique claire de 2 à 3 phrases en français résumant les faits les plus récents.",
     "keyCatalysts": ["Catalyseur 1 court", "Catalyseur 2 court", "Catalyseur 3 court"]
   },
+  "forecast": {
+    "headlineVerdict": "Phrase claire et directe pour un débutant résumant la tendance attendue sur ce marché (sans jargon)",
+    "plainSummary": "Explication pédagogique de 2 à 3 phrases avec des mots simples expliquant pourquoi le prix bouge ainsi et ce que cela signifie pour quelqu'un qui débute.",
+    "bullishScenario": {
+      "title": "Si le marché monte (Scénario positif)",
+      "trigger": "Condition simple avec prix concret (ex: Si le prix passe et reste au-dessus de ...)",
+      "target": "Zone de prix réaliste visée",
+      "explanation": "Explication simple de 2 phrases sur ce qui confirmerait une poursuite de la hausse."
+    },
+    "bearishScenario": {
+      "title": "Si le marché baisse (Scénario de prudence)",
+      "trigger": "Condition simple avec prix concret (ex: Si le prix casse sous ...)",
+      "target": "Zone de repli réaliste à surveiller",
+      "explanation": "Explication simple de 2 phrases sur ce qui signalerait un essoufflement ou une correction."
+    },
+    "keyLevelsExplained": {
+      "floorPrice": "Prix du plancher (support) cohérent avec le cours actuel",
+      "floorNote": "1 phrase simple expliquant ce que représente ce plancher pour un débutant.",
+      "pivotPrice": "Prix d'équilibre (pivot) proche du cours actuel",
+      "pivotNote": "1 phrase simple expliquant le rôle de cette ligne d'équilibre.",
+      "ceilingPrice": "Prix du plafond (résistance) cohérent avec le cours actuel",
+      "ceilingNote": "1 phrase simple expliquant ce qui se passe si le prix atteint ce plafond."
+    },
+    "horizons": [
+      {
+        "horizon": "court-terme",
+        "label": "Court terme (24h – 7 jours)",
+        "direction": "haussier | baissier | neutre",
+        "confidence": "élevée | modérée | prudente",
+        "targetRange": "Fourchette de prix réaliste à 7 jours",
+        "simpleExplanation": "Explication simple en 2 phrases des mouvements attendus cette semaine.",
+        "whatToWatch": "Signal concret à surveiller cette semaine."
+      },
+      {
+        "horizon": "moyen-terme",
+        "label": "Moyen terme (1 – 4 semaines)",
+        "direction": "haussier | baissier | neutre",
+        "confidence": "élevée | modérée | prudente",
+        "targetRange": "Fourchette de prix réaliste sur le mois",
+        "simpleExplanation": "Explication simple en 2 phrases de la trajectoire sur les prochaines semaines.",
+        "whatToWatch": "Catalyseur majeur à surveiller ce mois-ci."
+      },
+      {
+        "horizon": "long-terme",
+        "label": "Long terme (1 – 3 mois)",
+        "direction": "haussier | baissier | neutre",
+        "confidence": "élevée | modérée | prudente",
+        "targetRange": "Fourchette de prix réaliste sur le trimestre",
+        "simpleExplanation": "Explication simple en 2 phrases de la tendance de fond sur le trimestre.",
+        "whatToWatch": "Facteur économique de fond qui dictera la suite."
+      }
+    ],
+    "beginnerActionPlan": [
+      "Conseil pratique 1 très clair pour un débutant",
+      "Conseil pratique 2 sur la patience et l'observation",
+      "Conseil pratique 3 sur la protection (Stop-Loss / petite taille)",
+      "Conseil pratique 4 sur le suivi de l'actualité"
+    ],
+    "beginnerMistakes": [
+      "Erreur classique 1 à éviter sur cet actif",
+      "Erreur classique 2 (ex: acheter après une forte hausse)",
+      "Erreur classique 3 (ex: risquer trop sur une seule position)"
+    ],
+    "simpleGlossary": [
+      { "term": "Plancher (Support)", "meaning": "Explication en 1 phrase simple adaptée à cet actif" },
+      { "term": "Plafond (Résistance)", "meaning": "Explication en 1 phrase simple adaptée à cet actif" },
+      { "term": "Stop-Loss (Filet de sécurité)", "meaning": "Explication en 1 phrase simple adaptée à cet actif" }
+    ]
+  },
   "news": [
     {
       "id": "slug-court-1",
@@ -1066,7 +1178,7 @@ Retourne STRICTEMENT ce JSON valide :
   ]
 }
 
-Sélectionne les 6 actualités les plus fraîches et les plus pertinentes pour "${query}", classées de la plus récente à la plus ancienne.`;
+Sélectionne les 6 actualités les plus fraîches et les plus pertinentes pour "${query}", classées de la plus récente à la plus ancienne. Les prévisions doivent être 100% compréhensibles par un vrai débutant et toujours cohérentes avec le cours actuel.`;
 
   let parsed: Record<string, unknown> = {};
   let sources: GroundedSource[] = [];
@@ -1310,8 +1422,16 @@ Sélectionne les 6 actualités les plus fraîches et les plus pertinentes pour "
     throw err;
   }
 
+  const forecast = normalizeBeginnerForecast(
+    parsed.forecast,
+    market,
+    spotQuote,
+    resolveMarketTickers(query).unit
+  );
+
   const result: MarketNewsResult = {
     market,
+    forecast,
     news,
     sources,
   };
@@ -1322,6 +1442,259 @@ Sélectionne les 6 actualités les plus fraîches et les plus pertinentes pour "
   });
 
   return result;
+}
+
+function formatForecastPrice(price: number, unit: string): string {
+  const decimals = price >= 1000 ? 0 : price >= 10 ? 2 : 4;
+  const formatted = price.toLocaleString("fr-FR", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+  return unit ? `${formatted} ${unit}` : formatted;
+}
+
+function normalizeBeginnerForecast(
+  raw: unknown,
+  market: MarketOverview,
+  spotQuote: LiveSpotQuote | null,
+  unit: string
+): MarketBeginnerForecast {
+  const obj = (raw ?? {}) as Record<string, unknown>;
+  const basePrice =
+    spotQuote?.price ??
+    toSafeNumber(
+      market.indicativePrice,
+      buildFallbackBasePrice(market.symbol, market.category)
+    );
+
+  // Realistic volatility amplitude by asset class
+  const stepShort =
+    market.category === "forex"
+      ? 0.007
+      : market.category === "crypto"
+        ? 0.045
+        : market.category === "actions"
+          ? 0.028
+          : 0.015;
+  const stepMid = stepShort * 2.1;
+  const stepLong = stepShort * 3.8;
+
+  const floorVal = basePrice * (1 - stepShort * 1.15);
+  const ceilingVal = basePrice * (1 + stepShort * 1.15);
+  const bullTargetVal = basePrice * (1 + stepMid);
+  const bearTargetVal = basePrice * (1 - stepMid);
+
+  const fFloor = formatForecastPrice(floorVal, unit);
+  const fPivot = formatForecastPrice(basePrice, unit);
+  const fCeiling = formatForecastPrice(ceilingVal, unit);
+  const fBullTarget = formatForecastPrice(bullTargetVal, unit);
+  const fBearTarget = formatForecastPrice(bearTargetVal, unit);
+
+  const biasText =
+    market.bias === "haussier"
+      ? "plutôt orienté à la hausse"
+      : market.bias === "baissier"
+        ? "plutôt sous pression à la baisse"
+        : "en phase d'attente et d'équilibre";
+
+  const mainCatalyst =
+    market.keyCatalysts[0] || "les annonces économiques internationales";
+
+  const categoryDriverHint =
+    market.category === "or-matieres"
+      ? "les décisions sur les taux d'intérêt, la force du dollar et la demande de valeur refuge"
+      : market.category === "forex"
+        ? "les écarts de taux entre banques centrales (Fed, BCE, BoJ) et les chiffres d'inflation"
+        : market.category === "crypto"
+          ? "l'appétit mondial pour le risque, les flux institutionnels et les volumes d'échange"
+          : market.category === "indices"
+            ? "la santé économique globale, les taux obligataires et les résultats des grandes entreprises"
+            : "les résultats financiers de l'entreprise, ses perspectives de croissance et l'humeur générale de la Bourse";
+
+  const rawBull = (obj.bullishScenario as Record<string, unknown>) ?? {};
+  const rawBear = (obj.bearishScenario as Record<string, unknown>) ?? {};
+  const rawLevels = (obj.keyLevelsExplained as Record<string, unknown>) ?? {};
+
+  const defaultHorizons: ForecastHorizon[] = [
+    {
+      horizon: "court-terme",
+      label: "Court terme (24h – 7 jours)",
+      direction: market.bias,
+      confidence: market.volatility === "élevée" ? "prudente" : "modérée",
+      targetRange:
+        market.bias === "haussier"
+          ? `${fPivot} – ${fCeiling}`
+          : market.bias === "baissier"
+            ? `${fFloor} – ${fPivot}`
+            : `${fFloor} – ${fCeiling}`,
+      simpleExplanation: `Sur les prochains jours, ${market.name} (${market.symbol}) reste ${biasText} autour de ${fPivot}. Les mouvements rapides dépendront surtout de la réaction du marché face à ${mainCatalyst}.`,
+      whatToWatch: `Observez si le prix réussit à se maintenir au-dessus du plancher ${fFloor} ou s'il franchit le plafond ${fCeiling}.`,
+    },
+    {
+      horizon: "moyen-terme",
+      label: "Moyen terme (1 – 4 semaines)",
+      direction: market.bias,
+      confidence: "modérée",
+      targetRange:
+        market.bias === "haussier"
+          ? `${fCeiling} – ${fBullTarget}`
+          : market.bias === "baissier"
+            ? `${fBearTarget} – ${fFloor}`
+            : `${formatForecastPrice(basePrice * (1 - stepMid * 0.75), unit)} – ${formatForecastPrice(basePrice * (1 + stepMid * 0.75), unit)}`,
+      simpleExplanation: `À l'échelle de quelques semaines, la tendance sera guidée par ${categoryDriverHint}. Pour un débutant, il vaut mieux attendre une sortie franche entre ${fFloor} et ${fCeiling} plutôt que de deviner le milieu du mouvement.`,
+      whatToWatch: `Les grandes publications économiques mensuelles et la confirmation de la tendance sur le graphique journalier.`,
+    },
+    {
+      horizon: "long-terme",
+      label: "Long terme (1 – 3 mois)",
+      direction: market.bias === "baissier" ? "neutre" : market.bias,
+      confidence: "prudente",
+      targetRange: `${formatForecastPrice(basePrice * (1 - stepLong * 0.6), unit)} – ${formatForecastPrice(basePrice * (1 + stepLong), unit)}`,
+      simpleExplanation: `Sur un trimestre, les petites secousses quotidiennes comptent moins que la grande direction de fond. ${market.name} offre généralement ses meilleurs points d'entrée lorsque le prix revient calmement tester une zone de plancher solide.`,
+      whatToWatch: `L'évolution durable de ${categoryDriverHint} et la capacité du cours à inscrire des creux de plus en plus hauts.`,
+    },
+  ];
+
+  const rawHorizons = Array.isArray(obj.horizons) ? obj.horizons : [];
+  const horizons: ForecastHorizon[] = defaultHorizons.map((fallbackH, idx) => {
+    const h = (rawHorizons[idx] ?? {}) as Record<string, unknown>;
+    const rawConf = cleanString(h.confidence, fallbackH.confidence, 24).toLowerCase();
+    const confidence: "élevée" | "modérée" | "prudente" = rawConf.includes("élev")
+      ? "élevée"
+      : rawConf.includes("prud")
+        ? "prudente"
+        : "modérée";
+    return {
+      horizon: fallbackH.horizon,
+      label: cleanString(h.label, fallbackH.label, 60),
+      direction: h.direction ? normalizeBias(h.direction) : fallbackH.direction,
+      confidence,
+      targetRange: cleanString(h.targetRange, fallbackH.targetRange, 90),
+      simpleExplanation: cleanString(
+        h.simpleExplanation,
+        fallbackH.simpleExplanation,
+        360
+      ),
+      whatToWatch: cleanString(h.whatToWatch, fallbackH.whatToWatch, 220),
+    };
+  });
+
+  const defaultActionPlan = [
+    `Commencez par regarder le graphique ${market.symbol} en vue journalière (1D) pour voir la direction globale sans vous laisser piéger par les variations à la minute.`,
+    `Repérez nos deux lignes clés : le plancher vers ${fFloor} et le plafond vers ${fCeiling}. Ne vous précipitez jamais quand le prix est en plein milieu.`,
+    `Avant d'ouvrir une position, décidez à l'avance où placer votre filet de sécurité (Stop-Loss) pour ne jamais risquer plus de 1 % de votre capital.`,
+    `Évitez d'entrer juste avant une grande annonce économique (inflation, banque centrale ou résultats) lorsque la volatilité est ${market.volatility}.`,
+  ];
+
+  const defaultMistakes = [
+    `Acheter dans la panique après une très forte hausse par peur de rater le train (« FOMO »).`,
+    `Oublier de placer un Stop-Loss en espérant que le cours de ${market.symbol} finira toujours par remonter.`,
+    `Utiliser un effet de levier trop élevé sur un actif dont la volatilité est ${market.volatility}.`,
+  ];
+
+  const defaultGlossary = [
+    {
+      term: `Plancher / Support (${fFloor})`,
+      meaning: `Zone de prix où les acheteurs reviennent souvent défendre ${market.symbol}, ce qui peut freiner une baisse.`,
+    },
+    {
+      term: `Plafond / Résistance (${fCeiling})`,
+      meaning: `Zone de prix où les vendeurs prennent souvent leurs bénéfices ; la dépasser durablement est un signal positif.`,
+    },
+    {
+      term: "Stop-Loss (Filet de sécurité)",
+      meaning: `Ordre automatique qui coupe une position à un prix fixé d'avance pour limiter une perte si le scénario ne se réalise pas.`,
+    },
+  ];
+
+  const rawGlossary = Array.isArray(obj.simpleGlossary)
+    ? obj.simpleGlossary
+        .map((entry) => {
+          const g = (entry ?? {}) as Record<string, unknown>;
+          const term = cleanString(g.term, "", 70);
+          const meaning = cleanString(g.meaning, "", 220);
+          return term && meaning ? { term, meaning } : null;
+        })
+        .filter((x): x is { term: string; meaning: string } => Boolean(x))
+        .slice(0, 4)
+    : [];
+
+  const parsedPlan = cleanStringArray(obj.beginnerActionPlan, 4, 240);
+  const parsedMistakes = cleanStringArray(obj.beginnerMistakes, 3, 220);
+
+  return {
+    headlineVerdict: cleanString(
+      obj.headlineVerdict,
+      `${market.name} (${market.symbol}) est actuellement ${biasText} autour de ${fPivot}, avec une volatilité ${market.volatility}.`,
+      220
+    ),
+    plainSummary: cleanString(
+      obj.plainSummary,
+      `En termes simples, ${market.name} réagit en ce moment à ${categoryDriverHint}. Si vous débutez, retenez surtout deux repères visuels sur le graphique : tant que le prix reste au-dessus du plancher (${fFloor}), les acheteurs gardent un appui ; au-dessus du plafond (${fCeiling}), la dynamique haussière s'accélère.`,
+      480
+    ),
+    bullishScenario: {
+      title: cleanString(
+        rawBull.title,
+        "Si le marché monte (Scénario positif)",
+        90
+      ),
+      trigger: cleanString(
+        rawBull.trigger,
+        `Si le cours dépasse et reste au-dessus du plafond ${fCeiling}`,
+        160
+      ),
+      target: cleanString(rawBull.target, fBullTarget, 80),
+      explanation: cleanString(
+        rawBull.explanation,
+        `Un passage durable au-dessus de ${fCeiling} montrerait que les acheteurs reprennent clairement l'avantage sur ${market.symbol}, ouvrant la voie vers ${fBullTarget}.`,
+        320
+      ),
+    },
+    bearishScenario: {
+      title: cleanString(
+        rawBear.title,
+        "Si le marché baisse (Scénario de prudence)",
+        90
+      ),
+      trigger: cleanString(
+        rawBear.trigger,
+        `Si le cours passe durablement sous le plancher ${fFloor}`,
+        160
+      ),
+      target: cleanString(rawBear.target, fBearTarget, 80),
+      explanation: cleanString(
+        rawBear.explanation,
+        `Si le plancher ${fFloor} cède, les vendeurs pourraient pousser ${market.symbol} vers ${fBearTarget}. Pour un débutant, mieux vaut rester patient et attendre une stabilisation avant d'agir.`,
+        320
+      ),
+    },
+    keyLevelsExplained: {
+      floorPrice: cleanString(rawLevels.floorPrice, fFloor, 60),
+      floorNote: cleanString(
+        rawLevels.floorNote,
+        "Zone où les acheteurs ont tendance à freiner les baisses.",
+        180
+      ),
+      pivotPrice: cleanString(rawLevels.pivotPrice, fPivot, 60),
+      pivotNote: cleanString(
+        rawLevels.pivotNote,
+        "Ligne d'équilibre actuelle entre acheteurs et vendeurs.",
+        180
+      ),
+      ceilingPrice: cleanString(rawLevels.ceilingPrice, fCeiling, 60),
+      ceilingNote: cleanString(
+        rawLevels.ceilingNote,
+        "Zone à franchir pour confirmer une nouvelle accélération haussière.",
+        180
+      ),
+    },
+    horizons,
+    beginnerActionPlan: parsedPlan.length >= 2 ? parsedPlan : defaultActionPlan,
+    beginnerMistakes:
+      parsedMistakes.length >= 2 ? parsedMistakes : defaultMistakes,
+    simpleGlossary: rawGlossary.length >= 2 ? rawGlossary : defaultGlossary,
+  };
 }
 
 function toSafeNumber(value: unknown, fallback: number): number {
