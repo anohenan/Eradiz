@@ -575,6 +575,62 @@ export function HomePage({
           </div>
         </div>
       </section>
+
+      {/* 5. VISIBLE FAQ MATCHING SCHEMA.ORG FAQPAGE FOR SEARCH & AI OVERVIEWS */}
+      <section
+        aria-label="Questions fréquentes sur Eradiz"
+        className="border-t border-white/10 bg-[#080C14]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+          <div className="max-w-2xl mb-8">
+            <p className="text-xs font-medium text-[#60A5FA] mb-1.5">
+              À propos d'Eradiz (eradiz.site)
+            </p>
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Questions fréquentes sur Eradiz
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-[#0B101A] border border-white/10 rounded-xl p-5 space-y-2">
+              <h3 className="font-display text-sm sm:text-base font-bold text-white">
+                Qu'est-ce que Eradiz (eradiz.site) ?
+              </h3>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Eradiz (eradiz.site) est une plateforme web gratuite dédiée à la
+                veille d'actualités sur les marchés financiers, aux prévisions
+                expliquées pour débutants, à l'analyse technique via TradingView
+                et aux stratégies de trading pédagogiques par niveau.
+              </p>
+            </div>
+
+            <div className="bg-[#0B101A] border border-white/10 rounded-xl p-5 space-y-2">
+              <h3 className="font-display text-sm sm:text-base font-bold text-white">
+                Quels marchés financiers sont suivis sur Eradiz ?
+              </h3>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Eradiz couvre 48 actifs répartis en 5 classes : Or (XAU/USD) et
+                matières premières, Forex (EUR/USD, GBP/USD, USD/JPY, DXY),
+                Cryptomonnaies (BTC, ETH, SOL), Indices mondiaux (Nasdaq 100,
+                S&amp;P 500, CAC 40, DAX 40) et grandes Actions (Nvidia, Apple,
+                Tesla).
+              </p>
+            </div>
+
+            <div className="bg-[#0B101A] border border-white/10 rounded-xl p-5 space-y-2">
+              <h3 className="font-display text-sm sm:text-base font-bold text-white">
+                L'accès aux analyses et graphiques est-il gratuit ?
+              </h3>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Oui, la consultation des actualités de marché, des prévisions
+                détaillées pour débutants, des graphiques interactifs
+                TradingView et des dossiers éditoriaux sur eradiz.site est
+                accessible gratuitement et sans inscription obligatoire.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
