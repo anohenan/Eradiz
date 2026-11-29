@@ -12,17 +12,24 @@ type VercelResponse = ServerResponse & {
 };
 
 function resolveBaseUrl(req: VercelRequest): string {
-  const configured = process.env.APP_URL?.replace(/\/+$/, "");
-  if (configured && !configured.includes("localhost")) return configured;
-
   const hostHeader = req.headers["x-forwarded-host"] || req.headers.host;
   const host = Array.isArray(hostHeader) ? hostHeader[0] : hostHeader;
   if (host && !host.includes("vercel.app") && !host.includes("localhost")) {
+    const cleanHost = host.replace(/^www\./i, "");
     const protoHeader = req.headers["x-forwarded-proto"];
     const proto = Array.isArray(protoHeader)
       ? protoHeader[0]
       : protoHeader || "https";
-    return `${proto}://${host}`;
+    return `${proto}://${cleanHost}`;
+  }
+
+  const configured = process.env.APP_URL?.replace(/\/+$/, "");
+  if (
+    configured &&
+    !configured.includes("localhost") &&
+    !configured.includes("vercel.app")
+  ) {
+    return configured;
   }
 
   return "https://eradiz.site";
