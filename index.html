@@ -32,7 +32,16 @@
       name="google-site-verification"
       content="OP_fog9UawV7F72_F3_1w5tonDVjgZR0b5rOF1ykbVk"
     />
-    <link rel="canonical" href="https://eradiz.site/" />
+    <script>
+      (function () {
+        var path = window.location.pathname || "/";
+        if (path.length > 1) path = path.replace(/\/+$/, "");
+        var link = document.createElement("link");
+        link.rel = "canonical";
+        link.href = "https://eradiz.site" + path;
+        document.head.appendChild(link);
+      })();
+    </script>
     <link
       rel="alternate"
       type="text/plain"

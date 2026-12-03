@@ -40,17 +40,10 @@ export default function handler(req: VercelRequest, res: VercelResponse): void {
   const routes = [
     { path: "/", changefreq: "daily", priority: "1.0" },
     { path: "/marches", changefreq: "hourly", priority: "0.95" },
-    { path: "/marches?q=XAU%2FUSD", changefreq: "hourly", priority: "0.9" },
-    { path: "/marches?q=EUR%2FUSD", changefreq: "hourly", priority: "0.9" },
-    { path: "/marches?q=BTC%2FUSD", changefreq: "hourly", priority: "0.9" },
-    { path: "/marches?q=NAS100", changefreq: "hourly", priority: "0.85" },
-    { path: "/marches?q=CAC40", changefreq: "hourly", priority: "0.85" },
-    { path: "/marches?q=NVDA", changefreq: "hourly", priority: "0.85" },
     { path: "/strategies", changefreq: "weekly", priority: "0.85" },
     { path: "/a-propos", changefreq: "monthly", priority: "0.7" },
     { path: "/confidentialite", changefreq: "monthly", priority: "0.5" },
     { path: "/mentions-legales", changefreq: "monthly", priority: "0.5" },
-    { path: "/llms.txt", changefreq: "weekly", priority: "0.6" },
   ];
 
   const urlsXml = routes

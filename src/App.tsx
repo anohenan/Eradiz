@@ -639,7 +639,11 @@ export function App() {
       window.location.hostname === "www.eradiz.site"
         ? "https://eradiz.site"
         : window.location.origin;
-    const canonicalUrl = `${canonicalOrigin}${window.location.pathname}`;
+    const normalizedPath =
+      window.location.pathname.length > 1
+        ? window.location.pathname.replace(/\/+$/, "")
+        : "/";
+    const canonicalUrl = `${canonicalOrigin}${normalizedPath}`;
 
     setMeta("name", "description", description);
     setMeta("property", "og:title", title);
